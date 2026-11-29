@@ -192,11 +192,11 @@ const QRCodePage = () => {
 
         {/* Footer */}
         <motion.div
-          className="absolute bottom-6 inset-x-0 mx-auto"
+          className="mt-6 mb-2 px-6"
           variants={itemVariants}
         >
           <p className="text-gray-500 text-xs text-center">
-            Software Engineer • Recent Virginia Tech Graduate
+            Software Development Engineer at Amazon • Virginia Tech MEng CS
           </p>
         </motion.div>
       </motion.div>

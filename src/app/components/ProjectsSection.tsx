@@ -28,7 +28,7 @@ const projectsData: Project[] = [
   {
     id: 2,
     title: "wei4r.type",
-    description: "Minimalistic Typing Game built with Next.js",
+    description: "Zhuyin typing game built with Next.js",
     image: "/images/projects/2.png",
     tag: ["All", "Web"],
     gitUrl: "https://github.com/wei4r/wei4r.type",

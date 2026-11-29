@@ -13,7 +13,7 @@ interface AchievementsState {
 
 const initialState: AchievementsState = {
   achievements: [
-    { metric: "years Coding Exp.", value: 12 },
+    { metric: "years Coding Exp.", value: new Date().getFullYear() - 2018 },
     { metric: "GitHub repos", value: 0 },
     { metric: "Commits this week", value: 0 },
     { metric: "LeetCode Contest Rating", value: 0 },
@@ -69,44 +69,12 @@ export const fetchCommitsThisWeek = createAsyncThunk<number, void>(
   'achievements/fetchCommitsThisWeek',
   async () => {
     try {
-      // get all repos
-      const reposResponse = await fetch("https://api.github.com/users/wei4r/repos", {
-        headers: {
-          'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
-        }
-      });
-      if (!reposResponse.ok) {
+      const response = await fetch('/api/github-stats');
+      if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      const repos: GitHubRepo[] = await reposResponse.json();
-
-      // cal date
-      const oneWeekAgo = new Date();
-      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-      const since = oneWeekAgo.toISOString();
-
-      // get commits nubmer of each repo
-      const commitsPromises = repos.map(async (repo): Promise<number> => {
-        const commitsUrl = `https://api.github.com/repos/wei4r/${repo.name}/commits?since=${since}&per_page=1`;
-        const response = await fetch(commitsUrl, { 
-          method: 'HEAD', 
-          headers: {
-            'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
-          } 
-        });
-        const link = response.headers.get('Link');
-        if (link) {
-          const match = link.match(/page=(\d+)>; rel="last"/);
-          return match ? parseInt(match[1]) : 0;
-        }
-        return 0;
-      });
-
-      // wait and sum
-      const commitsResults = await Promise.all(commitsPromises);
-      const totalCommits = commitsResults.reduce((sum, count) => sum + count, 0);
-
-      return totalCommits;
+      const data: { commits?: number } = await response.json();
+      return typeof data.commits === 'number' ? data.commits : 0;
     } catch (error) {
       console.error('Error fetching commits this week:', error);
       return 0;
