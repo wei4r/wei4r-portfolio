@@ -10,17 +10,26 @@ interface GitHubRepo {
   name: string;
 }
 
-function githubHeaders(): HeadersInit {
+function githubHeaders(authenticated: boolean): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "wei4r-portfolio",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) {
+  if (authenticated && token) {
     headers.Authorization = `Bearer ${token}`;
   }
   return headers;
+}
+
+function githubGet(url: string, authenticated: boolean): Promise<Response> {
+  return fetch(url, {
+    headers: githubHeaders(authenticated),
+    // Only HTTP 200 responses enter the data cache, so a rejected token or a
+    // rate limit is not remembered for an hour.
+    next: { revalidate: 3600 },
+  });
 }
 
 function oneWeekAgoIso(): string {
@@ -41,14 +50,13 @@ function commitsJson(commits: number | null, cacheable: boolean) {
   );
 }
 
-async function commitsInRepoSince(repoName: string, since: string): Promise<number | null> {
+async function commitsInRepoSince(
+  repoName: string,
+  since: string,
+  authenticated: boolean
+): Promise<number | null> {
   const url = `https://api.github.com/repos/wei4r/${encodeURIComponent(repoName)}/commits?since=${encodeURIComponent(since)}&per_page=1`;
-  const response = await fetch(url, {
-    headers: githubHeaders(),
-    // Only HTTP 200 responses enter the data cache. A 403/429 must be retried,
-    // not remembered for an hour.
-    next: { revalidate: 3600 },
-  });
+  const response = await githubGet(url, authenticated);
   if (!response.ok) {
     console.error(`GitHub commits request failed for ${repoName}: ${response.status}`);
     return null;
@@ -71,10 +79,15 @@ async function commitsInRepoSince(repoName: string, since: string): Promise<numb
 
 export async function GET() {
   try {
-    const reposResponse = await fetch("https://api.github.com/users/wei4r/repos?per_page=100", {
-      headers: githubHeaders(),
-      next: { revalidate: 3600 },
-    });
+    const reposUrl = "https://api.github.com/users/wei4r/repos?per_page=100";
+    let authenticated = Boolean(process.env.GITHUB_TOKEN?.trim());
+    let reposResponse = await githubGet(reposUrl, authenticated);
+    // The token is optional. A rejected one must not hide the public commit count.
+    if (reposResponse.status === 401 && authenticated) {
+      console.error("GitHub token was rejected; retrying without it");
+      authenticated = false;
+      reposResponse = await githubGet(reposUrl, false);
+    }
     if (!reposResponse.ok) {
       console.error("GitHub repos request failed:", reposResponse.status);
       return commitsJson(null, false);
@@ -91,7 +104,7 @@ export async function GET() {
         .filter((repo): repo is GitHubRepo => {
           return typeof repo === "object" && repo !== null && typeof (repo as GitHubRepo).name === "string";
         })
-        .map((repo) => commitsInRepoSince(repo.name, since))
+        .map((repo) => commitsInRepoSince(repo.name, since, authenticated))
     );
 
     let commits = 0;
