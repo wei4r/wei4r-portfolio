@@ -46,7 +46,7 @@ const TAB_DATA: TabData[] = [
         </li>
         <li>
           <span className="text-white font-semibold">National Yang Ming Chiao Tung University</span>
-          <span className="text-[#ADB7BE] block">BS Computer Science & BS Biological Science (2018-2022)</span>
+          <span className="text-[#ADB7BE] block">Double B.S. in Computer Science and Biological Science & Technology (2018-2022)</span>
         </li>
       </ul>
     ),
@@ -57,15 +57,18 @@ const TAB_DATA: TabData[] = [
     content: (
       <ul className="list-disc pl-2 space-y-2">
         <li>
-          <span className="text-yellow-400 font-semibold">Software Engineer - TSMC</span>
+          <span className="text-yellow-400 font-semibold">Software Development Engineer - Amazon, Taipei (Sep 2025 - present)</span>
+        </li>
+        <li>
+          <span className="text-white font-semibold">Software Engineer - TSMC, Hsinchu (Mar 2025 - Sep 2025)</span>
           <span className="text-[#ADB7BE] block">Developing Web APIs & text-to-SQL services with RAG architecture</span>
         </li>
         <li>
-          <span className="text-white font-semibold">Software Developer Intern - Radical AI</span>
+          <span className="text-white font-semibold">Software Developer Intern - Radical AI (2024)</span>
           <span className="text-[#ADB7BE] block">Enhanced open-source AI Coach using Node.js and React.js</span>
         </li>
         <li>
-          <span className="text-white font-semibold">R&D Intern - SHOPLINE</span>
+          <span className="text-white font-semibold">R&D Intern - SHOPLINE (2022-2023)</span>
           <span className="text-[#ADB7BE] block">Improved e-commerce platform quality by 30% through testing</span>
         </li>
         <li>
@@ -96,11 +99,10 @@ const AboutSection = () => {
         <div className="sm:mt-4 md:mt-0 text-left flex flex-col h-full">
           <h2 className={`text-4xl font-bold text-white mb-4 ${space_mono.className}`}>About Me</h2>
           <p className="text-base lg:text-lg">
-          I am a Master of Engineering in Computer Science graduate from Virginia Tech, currently working as a Software Engineer at TSMC. 
-          My passion lies in developing innovative AI solutions, particularly in the realms of <span className="highlight">AI Agents</span>, <span className="highlight">LLMs</span>, and <span className="highlight">RAG</span>. 
+          I am a Software Development Engineer at Amazon in Taipei and a Master of Engineering in Computer Science graduate from Virginia Tech.
+          My passion lies in developing innovative AI solutions, particularly in the realms of <span className="highlight">AI Agents</span>, <span className="highlight">LLMs</span>, and <span className="highlight">RAG</span>.
           With experience spanning full-stack development, AI system design, and cloud deployment, I&apos;ve worked on projects ranging from e-commerce platforms to intelligent AI applications.<br></br>
-          My technical expertise includes <span className="highlight">Python</span>, <span className="highlight">Java</span>, and <span className="highlight">JavaScript/TypeScript</span>, with frameworks such as <span className="highlight">ADK</span>, <span className="highlight">React.js</span>, <span className="highlight">Django</span>, and <span className="highlight">PyTorch</span>. 
-          I&apos;m actively seeking software-related opportunities to further drive impactful AI solutions and push the boundaries of intelligent systems.
+          My technical expertise includes <span className="highlight">Python</span>, <span className="highlight">Java</span>, and <span className="highlight">JavaScript/TypeScript</span>, with frameworks such as <span className="highlight">ADK</span>, <span className="highlight">React.js</span>, <span className="highlight">Django</span>, and <span className="highlight">PyTorch</span>.
           </p>
           <div className={`flex flex-row justify-start mt-8 ${space_mono.className}`} >
             <TabButton

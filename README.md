@@ -1,8 +1,8 @@
 # Wei4r's Personal Portfolio
 
-This project is a personal portfolio website built with Next.js, React, and Redux. It showcases my skills, projects, and achievements as a software engineer and computer science student.
+This project is a personal portfolio website built with Next.js, React, and Redux. It showcases my skills, projects, and achievements as a Software Development Engineer at Amazon.
 
-Follow the link [wei4r.com](http://wei4r.com) to the page.
+Follow the link [wei4r.com](https://wei4r.com) to the page.
 
 
 ## Features

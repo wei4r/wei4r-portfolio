@@ -63,12 +63,12 @@ const HeroSection = () => {
             />
           </h1>
           <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl px-8">
-            I am a Software Engineer just graduated from Virginia Tech studying Computer Science and I am proficient in various programming languages and technologies.
+            I&apos;m a Software Development Engineer at Amazon in Taipei. I previously worked at TSMC and hold an MEng in Computer Science from Virginia Tech.
           </p>
           <div className="flex justify-center sm:justify-start mb-3 flex-wrap gap-4">
             <div className="flex justify-center sm:justify-start mb-3 flex-wrap gap-4 w-full sm:w-auto">
             <a
-              href="ShihHungWei.pdf"
+              href="/ShihHungWei.pdf"
               download="ShihHungWei.pdf"
               className="mt-2 inline-flex px-[2px] py-[2px] sm:w-fit rounded-full font-bold bg-gradient-to-br from-primary-500 to-yellow-500 hover:bg-slate-900 text-white"
             >
