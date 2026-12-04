@@ -47,6 +47,12 @@ const HeroSection = () => {
               Hello I&apos;m{" "}&nbsp;
             </span>
             <br/>
+            {/*
+              Keep this slot a constant height so the paragraph below does not jump.
+              Mobile (text-4xl, line-height 2.5/2.25) always reserves 2 lines.
+              sm:text-5xl (line-height 1) and lg:text-6xl + leading-normal (1.5)
+              reserve 2 lines only while "Software Engineer" still wraps, then 1.
+            */}
             <TypeAnimation
               sequence={[
                 "Hank Wei",
@@ -59,7 +65,7 @@ const HeroSection = () => {
               wrapper="span"
               speed={50}
               repeat={Infinity}
-              className={space_mono.className}
+              className={`${space_mono.className} block min-h-[calc(20/9*1em)] sm:min-h-[2em] min-[660px]:min-h-[1em] lg:min-h-[3em] min-[1230px]:min-h-[1.5em] xl:min-h-[3em] min-[1330px]:min-h-[1.5em]`}
             />
           </h1>
           <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl px-8">
