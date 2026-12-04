@@ -1,22 +1,35 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 3600;
+// Successes are cached at the CDN for an hour. Failures must not be: a
+// route-level `revalidate` would store a rate-limit response as zero.
+export const dynamic = "force-dynamic";
+
+const SUCCESS_CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=3600";
 
 interface GitHubRepo {
   name: string;
 }
 
-function githubHeaders(): HeadersInit {
+function githubHeaders(authenticated: boolean): HeadersInit {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "wei4r-portfolio",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) {
+  if (authenticated && token) {
     headers.Authorization = `Bearer ${token}`;
   }
   return headers;
+}
+
+function githubGet(url: string, authenticated: boolean): Promise<Response> {
+  return fetch(url, {
+    headers: githubHeaders(authenticated),
+    // Only HTTP 200 responses enter the data cache, so a rejected token or a
+    // rate limit is not remembered for an hour.
+    next: { revalidate: 3600 },
+  });
 }
 
 function oneWeekAgoIso(): string {
@@ -26,14 +39,27 @@ function oneWeekAgoIso(): string {
   return since.toISOString();
 }
 
-async function commitsInRepoSince(repoName: string, since: string): Promise<number> {
+function commitsJson(commits: number | null, cacheable: boolean) {
+  return NextResponse.json(
+    { commits },
+    {
+      headers: {
+        "Cache-Control": cacheable ? SUCCESS_CACHE_CONTROL : "no-store",
+      },
+    }
+  );
+}
+
+async function commitsInRepoSince(
+  repoName: string,
+  since: string,
+  authenticated: boolean
+): Promise<number | null> {
   const url = `https://api.github.com/repos/wei4r/${encodeURIComponent(repoName)}/commits?since=${encodeURIComponent(since)}&per_page=1`;
-  const response = await fetch(url, {
-    headers: githubHeaders(),
-    next: { revalidate: 3600 },
-  });
+  const response = await githubGet(url, authenticated);
   if (!response.ok) {
-    return 0;
+    console.error(`GitHub commits request failed for ${repoName}: ${response.status}`);
+    return null;
   }
 
   const link = response.headers.get("link");
@@ -45,22 +71,31 @@ async function commitsInRepoSince(repoName: string, since: string): Promise<numb
   }
 
   const body: unknown = await response.json();
-  return Array.isArray(body) && body.length > 0 ? 1 : 0;
+  if (!Array.isArray(body)) {
+    return null;
+  }
+  return body.length > 0 ? 1 : 0;
 }
 
 export async function GET() {
   try {
-    const reposResponse = await fetch("https://api.github.com/users/wei4r/repos?per_page=100", {
-      headers: githubHeaders(),
-      next: { revalidate: 3600 },
-    });
+    const reposUrl = "https://api.github.com/users/wei4r/repos?per_page=100";
+    let authenticated = Boolean(process.env.GITHUB_TOKEN?.trim());
+    let reposResponse = await githubGet(reposUrl, authenticated);
+    // The token is optional. A rejected one must not hide the public commit count.
+    if (reposResponse.status === 401 && authenticated) {
+      console.error("GitHub token was rejected; retrying without it");
+      authenticated = false;
+      reposResponse = await githubGet(reposUrl, false);
+    }
     if (!reposResponse.ok) {
-      return NextResponse.json({ commits: 0 });
+      console.error("GitHub repos request failed:", reposResponse.status);
+      return commitsJson(null, false);
     }
 
     const repos: unknown = await reposResponse.json();
     if (!Array.isArray(repos)) {
-      return NextResponse.json({ commits: 0 });
+      return commitsJson(null, false);
     }
 
     const since = oneWeekAgoIso();
@@ -69,13 +104,20 @@ export async function GET() {
         .filter((repo): repo is GitHubRepo => {
           return typeof repo === "object" && repo !== null && typeof (repo as GitHubRepo).name === "string";
         })
-        .map((repo) => commitsInRepoSince(repo.name, since))
+        .map((repo) => commitsInRepoSince(repo.name, since, authenticated))
     );
 
-    const commits = counts.reduce((sum, count) => sum + count, 0);
-    return NextResponse.json({ commits });
+    let commits = 0;
+    for (const count of counts) {
+      if (count === null) {
+        return commitsJson(null, false);
+      }
+      commits += count;
+    }
+
+    return commitsJson(commits, true);
   } catch (error) {
     console.error("Error fetching commits this week:", error);
-    return NextResponse.json({ commits: 0 });
+    return commitsJson(null, false);
   }
 }

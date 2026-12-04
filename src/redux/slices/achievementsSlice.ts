@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 
 interface Achievement {
   metric: string;
-  value: number;
+  value: number | null;
 }
 
 interface AchievementsState {
@@ -15,16 +15,12 @@ const initialState: AchievementsState = {
   achievements: [
     { metric: "years Coding Exp.", value: new Date().getFullYear() - 2018 },
     { metric: "GitHub repos", value: 0 },
-    { metric: "Commits this week", value: 0 },
-    { metric: "LeetCode Contest Rating", value: 0 },
+    { metric: "Commits this week", value: null },
+    { metric: "LeetCode Contest Rating", value: null },
   ],
   loading: false,
   error: null,
 };
-
-interface LeetCodeContestResponse {
-  contestRating: number;
-}
 
 interface GitHubRepo {
   name: string;
@@ -35,12 +31,12 @@ export const fetchContestRating = createAsyncThunk<number | null, void>(
   'achievements/fetchContestRating',
   async () => {
     try {
-      const response = await fetch("https://alfa-leetcode-api.onrender.com/hankwei0215/contest");
+      const response = await fetch('/api/leetcode-stats', { cache: 'no-store' });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      const data: LeetCodeContestResponse = await response.json();
-      return data.contestRating;
+      const data: { rating?: number | null } = await response.json();
+      return typeof data.rating === 'number' ? data.rating : null;
     } catch (error) {
       console.error('Error fetching contest rating:', error);
       return null;
@@ -65,19 +61,19 @@ export const fetchGithubRepoNum = createAsyncThunk<number, void>(
   }
 );
 
-export const fetchCommitsThisWeek = createAsyncThunk<number, void>(
+export const fetchCommitsThisWeek = createAsyncThunk<number | null, void>(
   'achievements/fetchCommitsThisWeek',
   async () => {
     try {
-      const response = await fetch('/api/github-stats');
+      const response = await fetch('/api/github-stats', { cache: 'no-store' });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-      const data: { commits?: number } = await response.json();
-      return typeof data.commits === 'number' ? data.commits : 0;
+      const data: { commits?: number | null } = await response.json();
+      return typeof data.commits === 'number' ? data.commits : null;
     } catch (error) {
       console.error('Error fetching commits this week:', error);
-      return 0;
+      return null;
     }
   }
 );
@@ -105,7 +101,7 @@ const achievementsSlice = createSlice({
           (achievement) => achievement.metric === "LeetCode Contest Rating"
         );
         if (index !== -1) {
-          state.achievements[index].value = action.payload || 0;
+          state.achievements[index].value = action.payload;
         }
       })
       .addCase(fetchContestRating.rejected, (state, action) => {
