@@ -44,11 +44,13 @@ const AchievementsSection = () => {
                   <div className="text-white sm:text-4xl text-xl font-bold">
                     {loading ? (
                       <SkeletonLoader className="h-8 w-16" />
+                    ) : achievement.value === null ? (
+                      "—"
                     ) : (
                       <ErrorBoundary>
                         <AnimatedNumbers
                           includeComma
-                          animateToNumber={parseInt(achievement.value.toString())}
+                          animateToNumber={achievement.value}
                           locale="en-US"
                           configs={(_, index) => {
                             return {
