@@ -47,20 +47,29 @@ const HeroSection = () => {
               Hello I&apos;m{" "}&nbsp;
             </span>
             <br/>
-            <TypeAnimation
-              sequence={[
-                "Hank Wei",
-                1000,
-                "Software Engineer",
-                1000,
-                "wei4r",
-                1000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className={space_mono.className}
-            />
+            {/*
+              Keep this slot a constant height so the paragraph below does not jump.
+              Mobile (text-4xl, line-height 2.5/2.25) always reserves 2 lines.
+              sm:text-5xl (line-height 1) and lg:text-6xl + leading-normal (1.5)
+              reserve 2 lines only while "Software Engineer" still wraps, then 1.
+              One-line titles are centered in that slot; the cursor stays inline.
+            */}
+            <span className="flex items-center justify-center sm:justify-start min-h-[calc(20/9*1em)] sm:min-h-[2em] min-[660px]:min-h-[1em] lg:min-h-[3em] min-[1230px]:min-h-[1.5em] xl:min-h-[3em] min-[1330px]:min-h-[1.5em]">
+              <TypeAnimation
+                sequence={[
+                  "Hank Wei",
+                  1000,
+                  "Software Engineer",
+                  1000,
+                  "wei4r",
+                  1000,
+                ]}
+                wrapper="span"
+                speed={50}
+                repeat={Infinity}
+                className={space_mono.className}
+              />
+            </span>
           </h1>
           <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl px-8">
             I&apos;m a Software Development Engineer at Amazon in Taipei. I previously worked at TSMC and hold an MEng in Computer Science from Virginia Tech.
