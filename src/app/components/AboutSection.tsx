@@ -17,20 +17,20 @@ const TAB_DATA: TabData[] = [
     content: (
       <div className="space-y-2">
         <div>
-          <span className="text-white font-semibold">Languages:</span>
-          <span className="text-[#ADB7BE] ml-2">Python, Java, C/C++, JavaScript, TypeScript</span>
+          <span className="text-white font-semibold">AI & LLM Systems:</span>
+          <span className="text-[#ADB7BE] ml-2">AWS Bedrock, RAG, AI Agents, Multi-Agent Systems, Prompt Engineering</span>
         </div>
         <div>
-          <span className="text-white font-semibold">Frameworks:</span>
-          <span className="text-[#ADB7BE] ml-2">React, Next.js, Node.js, Django, PyTorch, TensorFlow</span>
+          <span className="text-white font-semibold">AI-Assisted Development:</span>
+          <span className="text-[#ADB7BE] ml-2">Claude Code, Agentic Coding Workflows</span>
         </div>
         <div>
-          <span className="text-white font-semibold">Infrastructure:</span>
-          <span className="text-[#ADB7BE] ml-2">AWS, GCP, Azure, Docker, Kubernetes, Spark, Hadoop</span>
+          <span className="text-white font-semibold">Cloud & Infrastructure:</span>
+          <span className="text-[#ADB7BE] ml-2">AWS (Lambda, Bedrock, CloudWatch), Docker, Kubernetes</span>
         </div>
         <div>
-          <span className="text-white font-semibold">Interests:</span>
-          <span className="text-[#ADB7BE] ml-2">AI Agents, Multi-Agent Systems, Machine Learning, RAG</span>
+          <span className="text-white font-semibold">Languages & Frameworks:</span>
+          <span className="text-[#ADB7BE] ml-2">Python, TypeScript, Java, React, Next.js, Node.js, Django</span>
         </div>
       </div>
     ),
@@ -57,23 +57,18 @@ const TAB_DATA: TabData[] = [
     content: (
       <ul className="list-disc pl-2 space-y-2">
         <li>
-          <span className="text-yellow-400 font-semibold">Software Development Engineer - Amazon, Taipei (Sep 2025 - present)</span>
+          <span className="text-yellow-400 font-semibold">Software Development Engineer - Amazon, Taipei (Sep 2025 - Present)</span>
+          <span className="text-[#ADB7BE] block">Ring&apos;s generative-AI assistant for camera videos on AWS Bedrock and Lambda</span>
         </li>
         <li>
           <span className="text-white font-semibold">Software Engineer - TSMC, Hsinchu (Mar 2025 - Sep 2025)</span>
-          <span className="text-[#ADB7BE] block">Developing Web APIs & text-to-SQL services with RAG architecture</span>
+          <span className="text-[#ADB7BE] block">Enterprise RESTful Java APIs on AKS and a RAG text-to-SQL service</span>
         </li>
         <li>
-          <span className="text-white font-semibold">Software Developer Intern - Radical AI (2024)</span>
-          <span className="text-[#ADB7BE] block">Enhanced open-source AI Coach using Node.js and React.js</span>
+          <span className="text-white font-semibold">Research & Development Intern - SHOPLINE, Taipei (Jul 2022 - Feb 2023)</span>
         </li>
         <li>
-          <span className="text-white font-semibold">R&D Intern - SHOPLINE (2022-2023)</span>
-          <span className="text-[#ADB7BE] block">Improved e-commerce platform quality by 30% through testing</span>
-        </li>
-        <li>
-          <span className="text-white font-semibold">Undergraduate Researcher - NYCU</span>
-          <span className="text-[#ADB7BE] block">Developed full-stack web tools for bioinformatics analysis</span>
+          <span className="text-white font-semibold">Undergraduate Researcher - BioXGEM Lab, NYCU (Jul 2020 - Jun 2022)</span>
         </li>
       </ul>
     ),
@@ -99,10 +94,8 @@ const AboutSection = () => {
         <div className="sm:mt-4 md:mt-0 text-left flex flex-col h-full">
           <h2 className={`text-4xl font-bold text-white mb-4 ${space_mono.className}`}>About Me</h2>
           <p className="text-base lg:text-lg">
-          I am a Software Development Engineer at Amazon in Taipei and a Master of Engineering in Computer Science graduate from Virginia Tech.
-          My passion lies in developing innovative AI solutions, particularly in the realms of <span className="highlight">AI Agents</span>, <span className="highlight">LLMs</span>, and <span className="highlight">RAG</span>.
-          With experience spanning full-stack development, AI system design, and cloud deployment, I&apos;ve worked on projects ranging from e-commerce platforms to intelligent AI applications.<br></br>
-          My technical expertise includes <span className="highlight">Python</span>, <span className="highlight">Java</span>, and <span className="highlight">JavaScript/TypeScript</span>, with frameworks such as <span className="highlight">ADK</span>, <span className="highlight">React.js</span>, <span className="highlight">Django</span>, and <span className="highlight">PyTorch</span>.
+            I am a Software Development Engineer at Amazon in Taipei, building production <span className="highlight">generative-AI</span> systems on <span className="highlight">AWS</span> and working hands-on with <span className="highlight">agentic workflows</span>.
+            I previously delivered enterprise APIs and <span className="highlight">RAG</span>-based data services, and I hold an M.Eng. in Computer Science from Virginia Tech.
           </p>
           <div className={`flex flex-row justify-start mt-8 ${space_mono.className}`} >
             <TabButton
