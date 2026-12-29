@@ -5,17 +5,17 @@ import { Metadata } from 'next'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'wei4r',
-  description: 'wei4r\'s personal website',
+  metadataBase: new URL('https://wei4r.com'),
+  title: {
+    default: 'wei4r',
+    template: '%s · wei4r',
+  },
+  description: 'Personal website of wei4r.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <title>wei4r</title>
-        <meta name='description' content='Personal website of wei4r.' />
-      </head>
       <body className={inter.className}>{children}</body>
     </html>
   )

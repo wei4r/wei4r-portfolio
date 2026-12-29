@@ -14,11 +14,15 @@ interface NavItem {
 const navLinks: NavItem[] = [
   {
     title: "About",
-    path: "#about",
+    path: "/#about",
   },
   {
     title: "Projects",
-    path: "#projects",
+    path: "/#projects",
+  },
+  {
+    title: "Blog",
+    path: "/blog",
   },
   {
     title: "QR Code",

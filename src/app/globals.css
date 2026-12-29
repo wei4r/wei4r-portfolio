@@ -34,3 +34,18 @@ html {
   color: #3490dc;
   font-weight: bold;
 }
+
+.prose pre {
+  overflow-x: auto;
+}
+
+.prose :where(code):not(:where(pre code)) {
+  background: #181818;
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.prose img {
+  margin-left: auto;
+  margin-right: auto;
+}

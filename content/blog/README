@@ -1,0 +1,54 @@
+# Adding a blog post
+
+Each post is one Markdown or MDX file in this folder.
+
+## English post
+
+Create `content/blog/<slug>.mdx` (or `.md`). The filename is the slug.
+
+Example: `content/blog/hello-blog.mdx` is published at `/blog/hello-blog`.
+
+```md
+---
+title: Hello, blog
+description: One or two sentences for the index, RSS, and search previews.
+date: 2026-12-29
+tags:
+  - sample
+  - meta
+cover: /images/blog/optional-cover.png
+draft: false
+---
+
+Write the post here. Internal links can use site paths such as `/blog/hello-blog`.
+```
+
+## Frontmatter
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | yes | Post title |
+| `description` | yes | Short summary |
+| `date` | yes | `YYYY-MM-DD` |
+| `tags` | yes | One or more tags |
+| `cover` | no | Public image path, used on the post and as the Open Graph image |
+| `draft` | no | `true` keeps the post unpublished |
+
+Reserved slugs: `tags`, `rss.xml`.
+
+## Traditional Chinese version
+
+Add a second file with the same slug and a `.zh-TW` suffix:
+
+- English: `content/blog/<slug>.mdx` → `/blog/<slug>`
+- Traditional Chinese: `content/blog/<slug>.zh-TW.mdx` → `/blog/<slug>/zh-TW`
+
+Use the same frontmatter fields. A post can exist in only one language.
+
+## Images
+
+Put images in `public/images/blog/` and reference them as `/images/blog/<file>`.
+
+## After adding files
+
+Commit the new files. The site rebuilds the blog index, tag pages, RSS feed, and sitemap from this folder.

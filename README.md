@@ -13,6 +13,11 @@ Follow the link [wei4r.com](https://wei4r.com) to the page.
 - Project showcase with filtering
 - Achievement section with real-time data fetching
 - Contact form (commented out in current version)
+- Personal blog at `/blog` with Markdown/MDX posts
+
+## Blog
+
+Posts live in `content/blog/`. See [content/blog/README](content/blog/README) for the file format, frontmatter fields, and how to add a Traditional Chinese version.
 
 ## Technologies Used
 
