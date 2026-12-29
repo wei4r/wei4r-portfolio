@@ -20,13 +20,12 @@ export function PostArticle({ post }: { post: Post }) {
   const otherVersion = versions.find((version) => version.locale !== post.locale);
   const related = getRelatedPosts(post);
   const canonical = absoluteUrl(getCanonicalHref(post));
-  const image = post.cover
-    ? absoluteUrl(post.cover)
-    : absoluteUrl(
-        post.locale === "zh-TW"
-          ? `/blog/${post.slug}/zh-TW/opengraph-image`
-          : `/blog/${post.slug}/opengraph-image`
-      );
+  const image = absoluteUrl(
+    post.cover ??
+      (post.locale === "zh-TW"
+        ? `/blog/${post.slug}/zh-TW/og`
+        : `/blog/${post.slug}/og`)
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",

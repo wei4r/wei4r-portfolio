@@ -144,6 +144,6 @@ export function getOgImagePath(post: Post): string {
     return post.cover;
   }
   return post.locale === "zh-TW"
-    ? `/blog/${post.slug}/zh-TW/opengraph-image`
-    : `/blog/${post.slug}/opengraph-image`;
+    ? `/blog/${post.slug}/zh-TW/og`
+    : `/blog/${post.slug}/og`;
 }

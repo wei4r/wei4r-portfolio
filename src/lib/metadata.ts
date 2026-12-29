@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function buildPostMetadata(post: Post): Metadata {
   const canonical = getCanonicalHref(post);
-  const image = getOgImagePath(post);
+  const image = absoluteUrl(getOgImagePath(post));
   const languages = getLanguageAlternates(post.slug);
 
   return {
