@@ -26,6 +26,7 @@ const posts = defineCollection({
       date: s.isodate(),
       tags: s.array(s.string()).min(1),
       cover: s.string().optional(),
+      originalUrl: s.string().url().optional(),
       draft: s.boolean().default(false),
       metadata: s.metadata(),
       excerpt: s.excerpt(),
@@ -42,8 +43,7 @@ const posts = defineCollection({
       if (RESERVED_SLUGS.has(slug)) {
         throw new Error(`Reserved blog slug "${slug}" from ${data.path}.`);
       }
-      const permalink =
-        locale === "zh-TW" ? `/blog/${slug}/zh-TW` : `/blog/${slug}`;
+      const permalink = `/blog/${slug}`;
       return {
         ...data,
         slug,

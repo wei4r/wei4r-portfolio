@@ -1,48 +1,61 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HtmlLang } from "@/app/components/blog/HtmlLang";
 import { PostCard } from "@/app/components/blog/PostCard";
-import { getAllTags, getTagEntries } from "@/lib/posts";
+import { decodeTagParam, getAllTags, getTagEntries, tagHref } from "@/lib/posts";
 import { space_mono } from "@/app/fonts";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return getAllTags().map((tag) => ({ tag: tag.slug }));
 }
 
 export function generateMetadata({ params }: { params: { tag: string } }) {
-  const tag = getAllTags().find((item) => item.slug === params.tag);
+  const slug = decodeTagParam(params.tag);
+  const tag = getAllTags().find((item) => item.slug === slug);
   if (!tag) {
     return {};
   }
+  const allZh = getTagEntries(slug).every(
+    ({ primary }) => primary.locale === "zh-TW"
+  );
   return {
-    title: `Posts tagged ${tag.label}`,
-    description: `Blog posts tagged ${tag.label}.`,
+    title: allZh ? `標籤：${tag.label}` : `Posts tagged ${tag.label}`,
+    description: allZh
+      ? `標籤為「${tag.label}」的文章。`
+      : `Blog posts tagged ${tag.label}.`,
     alternates: {
-      canonical: `/blog/tags/${tag.slug}`,
+      canonical: tagHref(tag.slug),
     },
   };
 }
 
 export default function BlogTagPage({ params }: { params: { tag: string } }) {
-  const tag = getAllTags().find((item) => item.slug === params.tag);
-  const entries = getTagEntries(params.tag);
+  const slug = decodeTagParam(params.tag);
+  const tag = getAllTags().find((item) => item.slug === slug);
+  const entries = getTagEntries(slug);
   if (!tag || entries.length === 0) {
     notFound();
   }
 
+  const allZh = entries.every(({ primary }) => primary.locale === "zh-TW");
+
   return (
-    <div>
+    <div lang={allZh ? "zh-TW" : "en"}>
+      <HtmlLang lang={allZh ? "zh-TW" : "en"} />
       <p className="blog-back">
         <Link href="/blog" className={space_mono.className}>
-          ← Blog
+          {allZh ? "← 返回部落格" : "← Blog"}
         </Link>
       </p>
       <header className="blog-index-header">
-        <h1 className={space_mono.className}>{tag.label}</h1>
+        <h1 className={allZh ? undefined : space_mono.className}>{tag.label}</h1>
         <div className="blog-index-actions">
           <p className={space_mono.className}>
-            {entries.length} {entries.length === 1 ? "post" : "posts"}
+            {allZh
+              ? `${entries.length} 篇`
+              : `${entries.length} ${entries.length === 1 ? "post" : "posts"}`}
           </p>
         </div>
       </header>

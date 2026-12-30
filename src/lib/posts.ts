@@ -12,6 +12,18 @@ export function tagSlug(tag: string): string {
   return tag.trim().toLowerCase().replace(/\s+/g, "-");
 }
 
+export function tagHref(tag: string): string {
+  return `/blog/tags/${encodeURIComponent(tagSlug(tag))}`;
+}
+
+export function decodeTagParam(tag: string): string {
+  try {
+    return decodeURIComponent(tag);
+  } catch {
+    return tag;
+  }
+}
+
 export function formatPostDate(date: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale === "zh-TW" ? "zh-TW" : "en-US", {
     year: "numeric",
@@ -45,19 +57,19 @@ export function getDefaultPost(slug: string): Post | undefined {
   return getPost(slug, "en") ?? getPost(slug, "zh-TW");
 }
 
+export function hasEnglishVersion(slug: string): boolean {
+  return getPostVersions(slug).some((version) => version.locale === "en");
+}
+
 export function getPostHref(post: Pick<Post, "slug" | "locale">): string {
-  return post.locale === "zh-TW" ? `/blog/${post.slug}/zh-TW` : `/blog/${post.slug}`;
+  if (post.locale === "zh-TW" && hasEnglishVersion(post.slug)) {
+    return `/blog/${post.slug}/zh-TW`;
+  }
+  return `/blog/${post.slug}`;
 }
 
 export function getCanonicalHref(post: Post): string {
-  const versions = getPostVersions(post.slug);
-  if (post.locale === "zh-TW") {
-    return `/blog/${post.slug}/zh-TW`;
-  }
-  if (!versions.some((version) => version.locale === "en") && versions[0]) {
-    return getPostHref(versions[0]);
-  }
-  return `/blog/${post.slug}`;
+  return getPostHref(post);
 }
 
 export function getLanguageAlternates(slug: string): Record<string, string> {
@@ -154,7 +166,5 @@ export function getOgImagePath(post: Post): string {
   if (post.cover) {
     return post.cover;
   }
-  return post.locale === "zh-TW"
-    ? `/blog/${post.slug}/zh-TW/og`
-    : `/blog/${post.slug}/og`;
+  return `${getPostHref(post)}/og`;
 }

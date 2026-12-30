@@ -14,6 +14,10 @@ function escapeXml(value: string): string {
 
 export function GET() {
   const posts = getPublishedPosts();
+  const language =
+    posts.length > 0 && posts.every((post) => post.locale === "zh-TW")
+      ? "zh-TW"
+      : "en";
   const items = posts
     .map((post) => {
       const url = `${SITE_URL}${getPostHref(post)}`;
@@ -34,7 +38,7 @@ export function GET() {
     <title>${SITE_NAME} Blog</title>
     <link>${SITE_URL}/blog</link>
     <description>Notes and posts from ${SITE_NAME}.</description>
-    <language>en</language>
+    <language>${language}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

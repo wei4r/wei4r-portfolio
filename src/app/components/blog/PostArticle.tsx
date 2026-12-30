@@ -10,7 +10,7 @@ import {
   getPostHref,
   getPostVersions,
   getRelatedPosts,
-  tagSlug,
+  tagHref,
   type Post,
 } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/metadata";
@@ -22,12 +22,7 @@ export function PostArticle({ post }: { post: Post }) {
   const otherVersion = versions.find((version) => version.locale !== post.locale);
   const related = getRelatedPosts(post);
   const canonical = absoluteUrl(getCanonicalHref(post));
-  const image = absoluteUrl(
-    post.cover ??
-      (post.locale === "zh-TW"
-        ? `/blog/${post.slug}/zh-TW/og`
-        : `/blog/${post.slug}/og`)
-  );
+  const image = absoluteUrl(post.cover ?? `${getCanonicalHref(post)}/og`);
   const isZh = post.locale === "zh-TW";
 
   const jsonLd = {
@@ -52,14 +47,15 @@ export function PostArticle({ post }: { post: Post }) {
       url: "https://wei4r.com",
     },
     keywords: post.tags.join(", "),
+    ...(post.originalUrl ? { isBasedOn: post.originalUrl } : {}),
   };
 
   return (
     <article
-      lang={isZh ? "zh-Hant" : "en"}
+      lang={isZh ? "zh-TW" : "en"}
       className={isZh ? `blog-post-zh ${noto_sans_tc.className}` : "blog-post"}
     >
-      <HtmlLang lang={isZh ? "zh-Hant" : "en"} />
+      <HtmlLang lang={isZh ? "zh-TW" : "en"} />
       <JsonLd data={jsonLd} />
       <div className="blog-post-toolbar">
         <p className="blog-back">
@@ -76,11 +72,22 @@ export function PostArticle({ post }: { post: Post }) {
           <span>{isZh ? "繁體中文" : "English"}</span>
         </div>
         <p className="blog-post-dek">{post.description}</p>
+        {post.originalUrl ? (
+          <p className="blog-original">
+            <a
+              href={post.originalUrl}
+              className={space_mono.className}
+              rel="noopener noreferrer"
+            >
+              {isZh ? "原文發表於 Dcard" : "Originally published on Dcard"}
+            </a>
+          </p>
+        ) : null}
         {otherVersion ? (
           <p className="blog-post-switch">
             <Link
               href={getPostHref(otherVersion)}
-              hrefLang={otherVersion.locale === "zh-TW" ? "zh-Hant" : "en"}
+              hrefLang={otherVersion.locale === "zh-TW" ? "zh-TW" : "en"}
               className={space_mono.className}
             >
               {otherVersion.locale === "zh-TW"
@@ -92,7 +99,7 @@ export function PostArticle({ post }: { post: Post }) {
         <ul className="post-card-tags">
           {post.tags.map((tag) => (
             <li key={tag}>
-              <Link href={`/blog/tags/${tagSlug(tag)}`} className={space_mono.className}>
+              <Link href={tagHref(tag)} className={space_mono.className}>
                 {tag}
               </Link>
             </li>

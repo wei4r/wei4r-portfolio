@@ -584,6 +584,52 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
   margin-right: auto;
 }
 
+.blog-original {
+  margin: 0.85rem 0 0;
+}
+
+.blog-original a {
+  color: var(--blog-muted);
+  font-size: 0.85rem;
+}
+
+.blog-original a:hover {
+  color: var(--blog-accent);
+}
+
+.blog-prose.prose :where(table) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.blog-prose.prose :where(th, td) {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--blog-line);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.blog-prose.prose :where(th) {
+  background: var(--blog-chip);
+  color: var(--blog-ink);
+  font-weight: 700;
+}
+
+.blog-prose.prose :where(td) {
+  color: var(--blog-body);
+}
+
+.blog-prose.prose :where(tbody tr:nth-child(even) td) {
+  background: color-mix(in srgb, var(--blog-chip) 55%, transparent);
+}
+
 .blog-related {
   margin-top: 3.5rem;
   padding-top: 1.5rem;

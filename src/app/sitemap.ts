@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllTags, getPostHref, getPublishedPosts } from "@/lib/posts";
+import { getAllTags, getPostHref, getPublishedPosts, tagHref } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const tags = getAllTags().map((tag) => ({
-    url: `${SITE_URL}/blog/tags/${tag.slug}`,
+    url: `${SITE_URL}${tagHref(tag.slug)}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.4,
