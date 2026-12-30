@@ -43,7 +43,7 @@ const Navbar = () => {
         >
           wei4r
         </Link>
-        <div className="mobile-menu flex items-center gap-3 md:hidden">
+        <div className="mobile-menu flex items-center gap-1 md:hidden">
           <ThemeToggle />
           {!navbarOpen ? (
             <button
@@ -62,7 +62,7 @@ const Navbar = () => {
           )}
         </div>
         <div className="menu hidden md:block md:w-auto" id="navbar">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
             <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
               {navLinks.map((link, index) => (
                 <li key={index}>
