@@ -33,7 +33,12 @@ export default function BlogIndexPage() {
       ) : null}
 
       {entries.length === 0 ? (
-        <p className="blog-empty">No posts yet.</p>
+        <div className="blog-empty">
+          <p>First posts coming soon.</p>
+          <a href="/blog/rss.xml" className={space_mono.className}>
+            RSS
+          </a>
+        </div>
       ) : (
         <div className="blog-card-list">
           {entries.map(({ primary, versions }) => (

@@ -3,7 +3,7 @@ export const LEGACY_BLOG_THEME_KEY = "wei4r-blog-theme";
 
 export type SiteTheme = "light" | "dark";
 
-export const themeBootScript = `(function(){try{var stored=localStorage.getItem("${THEME_KEY}")||localStorage.getItem("${LEGACY_BLOG_THEME_KEY}");var theme=stored==="light"||stored==="dark"?stored:(location.pathname==="/blog"||location.pathname.indexOf("/blog/")===0?"light":"dark");document.documentElement.setAttribute("data-theme",theme);}catch(e){var fallback=location.pathname==="/blog"||location.pathname.indexOf("/blog/")===0?"light":"dark";document.documentElement.setAttribute("data-theme",fallback);}})();`;
+export const themeBootScript = `(function(){try{var stored=localStorage.getItem("${THEME_KEY}")||localStorage.getItem("${LEGACY_BLOG_THEME_KEY}");var theme=stored==="light"||stored==="dark"?stored:(location.pathname==="/blog"||location.pathname.indexOf("/blog/")===0?"light":"dark");document.documentElement.setAttribute("data-theme",theme);}catch(e){var fallback=location.pathname==="/blog"||location.pathname.indexOf("/blog/")===0?"light":"dark";document.documentElement.setAttribute("data-theme",fallback);}try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("theme-animate");});});}catch(e){}})();`;
 
 export function defaultThemeForPath(pathname: string): SiteTheme {
   return pathname === "/blog" || pathname.startsWith("/blog/") ? "light" : "dark";

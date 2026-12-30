@@ -117,13 +117,15 @@ const ProjectsSection = () => {
             tabIndex={0}
             aria-label="Projects"
             onKeyDown={(event) => {
-              if (event.key === "ArrowRight") {
-                event.preventDefault();
-                scrollByCard(1);
-              } else if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                scrollByCard(-1);
-              }
+              if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+              event.preventDefault();
+              const node = ref.current;
+              if (!node) return;
+              const card = node.querySelector("li");
+              const styles = window.getComputedStyle(node);
+              const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
+              const amount = card ? card.getBoundingClientRect().width + gap : node.clientWidth * 0.8;
+              node.scrollBy({ left: (event.key === "ArrowRight" ? 1 : -1) * amount, behavior: "auto" });
             }}
           >
             {projectsData.map((project) => (

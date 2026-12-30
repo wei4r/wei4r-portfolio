@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Hello, blog sample illustration</title>
-  <desc id="desc">A simple dark sample graphic for the hello blog post.</desc>
-  <rect width="1200" height="630" fill="#050912"/>
-  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#181818" stroke="#33353F" stroke-width="4"/>
-  <text x="96" y="180" fill="#eab308" font-family="ui-sans-serif, system-ui, sans-serif" font-size="42" font-weight="700">wei4r</text>
-  <text x="96" y="300" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="700">Hello, blog</text>
-  <text x="96" y="380" fill="#ADB7BE" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32">Sample illustration</text>
-</svg>
