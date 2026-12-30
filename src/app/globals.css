@@ -30,6 +30,12 @@ body {
 html {
  scroll-behavior: smooth !important;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
 .highlight {
   color: #3490dc;
   font-weight: bold;
@@ -68,8 +74,49 @@ body.blog-reading {
 
 .blog-post-zh .blog-prose.prose,
 .blog-post-zh .blog-prose.prose :where(p, li) {
-  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   line-height: 1.85;
+}
+
+.blog-reading a:focus-visible {
+  outline: 2px solid #8a5a00;
+  outline-offset: 3px;
+}
+
+.blog-reading nav a:focus-visible,
+.blog-reading .footer a:focus-visible,
+#latest-posts a:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 3px;
+}
+
+.blog-post h1,
+.blog-post-zh h1,
+.blog-reading h1,
+.blog-reading h2,
+.blog-prose :where(h2, h3) {
+  text-wrap: balance;
+}
+
+.blog-prose.prose :where(p, li) {
+  text-wrap: pretty;
+}
+
+.blog-prose.prose :where(h2) {
+  margin-top: 2.25em;
+  margin-bottom: 0.6em;
+  line-height: 1.3;
+}
+
+.blog-prose.prose :where(a) {
+  text-underline-offset: 0.15em;
+}
+
+.blog-hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
 }
 
 .prose pre,

@@ -20,6 +20,11 @@ export function formatPostDate(date: string, locale: Locale): string {
   }).format(new Date(date));
 }
 
+export function formatReadingTime(minutes: number, locale: Locale): string {
+  const rounded = Math.max(1, Math.round(minutes));
+  return locale === "zh-TW" ? `${rounded} 分鐘閱讀` : `${rounded} min read`;
+}
+
 export function getPublishedPosts(): Post[] {
   return posts
     .filter((post) => !post.draft)
@@ -72,9 +77,15 @@ export function getLanguageAlternates(slug: string): Record<string, string> {
 
 export function getAllTags(): { slug: string; label: string; count: number }[] {
   const tags = new Map<string, { slug: string; label: string; count: number }>();
+  const seen = new Set<string>();
   for (const post of getPublishedPosts()) {
     for (const tag of post.tags) {
       const slug = tagSlug(tag);
+      const key = `${post.slug}:${slug}`;
+      if (seen.has(key)) {
+        continue;
+      }
+      seen.add(key);
       const existing = tags.get(slug);
       if (existing) {
         existing.count += 1;
@@ -86,10 +97,10 @@ export function getAllTags(): { slug: string; label: string; count: number }[] {
   return Array.from(tags.values()).sort((a, b) => a.label.localeCompare(b.label));
 }
 
-export function getPostsByTag(tag: string): Post[] {
+export function getTagEntries(tag: string): { primary: Post; versions: Post[] }[] {
   const slug = tagSlug(tag);
-  return getPublishedPosts().filter((post) =>
-    post.tags.some((item) => tagSlug(item) === slug)
+  return getIndexEntries().filter(({ versions }) =>
+    versions.some((post) => post.tags.some((item) => tagSlug(item) === slug))
   );
 }
 

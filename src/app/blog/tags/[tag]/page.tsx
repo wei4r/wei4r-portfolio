@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/app/components/blog/PostCard";
-import { getAllTags, getPostsByTag } from "@/lib/posts";
+import { getAllTags, getTagEntries } from "@/lib/posts";
 
 export const dynamicParams = false;
 
@@ -25,25 +25,35 @@ export function generateMetadata({ params }: { params: { tag: string } }) {
 
 export default function BlogTagPage({ params }: { params: { tag: string } }) {
   const tag = getAllTags().find((item) => item.slug === params.tag);
-  const posts = getPostsByTag(params.tag);
-  if (!tag || posts.length === 0) {
+  const entries = getTagEntries(params.tag);
+  if (!tag || entries.length === 0) {
     notFound();
   }
 
   return (
     <div>
-      <p className="mb-4 text-sm">
-        <Link href="/blog" className="text-[#8a5a00] hover:underline">
+      <p className="mb-2 text-sm">
+        <Link
+          href="/blog"
+          className="blog-hit text-[#8a5a00] hover:underline"
+        >
           ← Blog
         </Link>
       </p>
-      <h1 className="mb-3 text-4xl font-bold text-[#1f1d1a]">#{tag.label}</h1>
+      <h1 className="mb-3 text-4xl font-bold leading-tight text-[#1f1d1a]">
+        Posts tagged {tag.label}
+      </h1>
       <p className="mb-8 text-[#3f3c37]">
-        {posts.length} {posts.length === 1 ? "post" : "posts"}
+        {entries.length} {entries.length === 1 ? "post" : "posts"}
       </p>
       <div className="flex flex-col gap-6">
-        {posts.map((post) => (
-          <PostCard key={post.permalink} post={post} tone="light" />
+        {entries.map(({ primary, versions }) => (
+          <PostCard
+            key={primary.slug}
+            post={primary}
+            versions={versions}
+            tone="light"
+          />
         ))}
       </div>
     </div>

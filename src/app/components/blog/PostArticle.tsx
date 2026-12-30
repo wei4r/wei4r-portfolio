@@ -5,6 +5,7 @@ import { MdxContent } from "./MdxContent";
 import { PostCard } from "./PostCard";
 import {
   formatPostDate,
+  formatReadingTime,
   getCanonicalHref,
   getPostHref,
   getPostVersions,
@@ -60,17 +61,18 @@ export function PostArticle({ post }: { post: Post }) {
     >
       <HtmlLang lang={isZh ? "zh-Hant" : "en"} />
       <JsonLd data={jsonLd} />
-      <p className="mb-4 text-sm">
-        <Link href="/blog" className="text-[#8a5a00] hover:underline">
-          ← Blog
+      <p className="mb-2 text-sm">
+        <Link
+          href="/blog"
+          className="blog-hit text-[#8a5a00] hover:underline"
+        >
+          {isZh ? "← 返回部落格" : "← Blog"}
         </Link>
       </p>
       <header className="mb-8 border-b border-[#e4ddd2] pb-8">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#4a463f]">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4a463f]">
           <time dateTime={post.date}>{formatPostDate(post.date, post.locale)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{post.metadata.readingTime} min read</span>
-          <span aria-hidden="true">·</span>
+          <span>{formatReadingTime(post.metadata.readingTime, post.locale)}</span>
           <span>{isZh ? "繁體中文" : "English"}</span>
         </div>
         <h1 className="mb-4 text-4xl font-bold leading-tight text-[#1f1d1a]">
@@ -83,7 +85,8 @@ export function PostArticle({ post }: { post: Post }) {
           <p className="mb-4">
             <Link
               href={getPostHref(otherVersion)}
-              className="inline-flex rounded-full border border-[#8a5a00] px-4 py-2 text-sm text-[#8a5a00] hover:bg-[#8a5a00] hover:text-white"
+              hrefLang={otherVersion.locale === "zh-TW" ? "zh-Hant" : "en"}
+              className="blog-hit rounded-full border border-[#8a5a00] px-4 text-sm text-[#8a5a00] hover:bg-[#8a5a00] hover:text-white"
             >
               {otherVersion.locale === "zh-TW"
                 ? "閱讀繁體中文版"
@@ -96,7 +99,7 @@ export function PostArticle({ post }: { post: Post }) {
             <li key={tag}>
               <Link
                 href={`/blog/tags/${tagSlug(tag)}`}
-                className="rounded-full border border-[#d9d2c5] px-3 py-1 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
+                className="blog-hit rounded-full border border-[#d9d2c5] px-3 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
               >
                 {tag}
               </Link>
@@ -110,7 +113,7 @@ export function PostArticle({ post }: { post: Post }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={post.cover}
-          alt=""
+          alt={post.title}
           className="mb-8 w-full rounded-xl border border-[#e4ddd2]"
         />
       ) : null}
@@ -122,7 +125,7 @@ export function PostArticle({ post }: { post: Post }) {
       {related.length > 0 ? (
         <section className="mt-16 border-t border-[#e4ddd2] pt-8">
           <h2 className="mb-6 text-2xl font-semibold text-[#1f1d1a]">
-            Related posts
+            {isZh ? "相關文章" : "Related posts"}
           </h2>
           <div className="flex flex-col gap-4">
             {related.map((item) => (
