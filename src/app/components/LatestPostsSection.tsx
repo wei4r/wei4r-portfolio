@@ -6,7 +6,7 @@ import {
   tagSlug,
   type Post,
 } from "@/lib/posts";
-import { noto_sans_tc } from "@/app/fonts";
+import { noto_sans_tc, space_mono } from "@/app/fonts";
 
 export default function LatestPostsSection({
   entries,
@@ -29,11 +29,17 @@ export default function LatestPostsSection({
             <li key={primary.slug} className="w-full md:w-[min(100%,22rem)]">
               <article
                 lang={isZh ? "zh-Hant" : "en"}
-                className={`flex h-full flex-col rounded-xl border border-[#33353F] bg-[#181818] p-6 ${
+                className={`post-card post-card-home ${
                   isZh ? noto_sans_tc.className : ""
                 }`}
               >
-                <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#ADB7BE]">
+                <h3 className={isZh ? undefined : space_mono.className}>
+                  <Link href={getPostHref(primary)} className="post-card-link">
+                    {primary.title}
+                  </Link>
+                </h3>
+                <p>{primary.description}</p>
+                <div className={`post-card-meta ${space_mono.className}`}>
                   <time dateTime={primary.date}>
                     {formatPostDate(primary.date, primary.locale)}
                   </time>
@@ -43,38 +49,26 @@ export default function LatestPostsSection({
                       primary.locale
                     )}
                   </span>
+                  {versions.length > 1 ? (
+                    <span className="post-card-langs">
+                      {versions.map((version) => (
+                        <Link
+                          key={version.locale}
+                          href={getPostHref(version)}
+                          hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
+                        >
+                          {version.locale === "zh-TW" ? "繁體中文" : "English"}
+                        </Link>
+                      ))}
+                    </span>
+                  ) : null}
                 </div>
-                {versions.length > 1 ? (
-                  <div className="mb-2 flex flex-wrap gap-x-3">
-                    {versions.map((version) => (
-                      <Link
-                        key={version.locale}
-                        href={getPostHref(version)}
-                        hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
-                        className="blog-hit text-sm text-yellow-500 hover:text-yellow-400"
-                      >
-                        {version.locale === "zh-TW" ? "繁體中文" : "English"}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
-                <h3 className="mb-2 text-xl font-semibold leading-snug text-white">
-                  <Link
-                    href={getPostHref(primary)}
-                    className="blog-hit hover:text-yellow-500"
-                  >
-                    {primary.title}
-                  </Link>
-                </h3>
-                <p className="mb-4 flex-1 leading-relaxed text-[#ADB7BE]">
-                  {primary.description}
-                </p>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="post-card-tags">
                   {primary.tags.map((tag) => (
                     <li key={tag}>
                       <Link
                         href={`/blog/tags/${tagSlug(tag)}`}
-                        className="blog-hit rounded-full border border-[#33353F] px-3 text-sm text-[#ADB7BE] hover:border-yellow-500 hover:text-white"
+                        className={space_mono.className}
                       >
                         {tag}
                       </Link>
@@ -87,10 +81,7 @@ export default function LatestPostsSection({
         })}
       </ul>
       <p className="mt-6 text-center">
-        <Link
-          href="/blog"
-          className="blog-hit text-yellow-500 hover:text-yellow-400"
-        >
+        <Link href="/blog" className={`latest-posts-all ${space_mono.className}`}>
           View all posts
         </Link>
       </p>

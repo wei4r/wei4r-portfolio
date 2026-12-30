@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PostCard } from "../components/blog/PostCard";
 import { getAllTags, getIndexEntries } from "@/lib/posts";
+import { space_mono } from "../fonts";
+import { BlogThemeToggle } from "../components/blog/BlogThemeToggle";
 
 export default function BlogIndexPage() {
   const entries = getIndexEntries();
@@ -8,33 +10,22 @@ export default function BlogIndexPage() {
 
   return (
     <div>
-      <div className="mb-10">
-        <h1 className="mb-3 text-4xl font-bold leading-tight text-[#1f1d1a]">
-          Blog
-        </h1>
-        <p className="max-w-prose text-lg leading-relaxed text-[#3f3c37]">
-          Newest first. Each post can be published in English, Traditional
-          Chinese, or both.
-        </p>
-        <p className="mt-2 text-sm">
-          <a
-            href="/blog/rss.xml"
-            className="blog-hit text-[#8a5a00] underline-offset-2 hover:underline"
-          >
-            RSS feed
+      <header className="blog-index-header">
+        <h1 className={space_mono.className}>Blog</h1>
+        <div className="blog-index-actions">
+          <a href="/blog/rss.xml" className={space_mono.className}>
+            RSS
           </a>
-        </p>
-      </div>
+          <BlogThemeToggle />
+        </div>
+      </header>
 
       {tags.length > 0 ? (
-        <nav aria-label="Tags" className="mb-8">
-          <ul className="flex flex-wrap gap-2">
+        <nav aria-label="Tags" className="blog-tag-nav">
+          <ul>
             {tags.map((tag) => (
               <li key={tag.slug}>
-                <Link
-                  href={`/blog/tags/${tag.slug}`}
-                  className="blog-hit rounded-full border border-[#d9d2c5] px-3 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
-                >
+                <Link href={`/blog/tags/${tag.slug}`} className={space_mono.className}>
                   {tag.label}
                 </Link>
               </li>
@@ -44,15 +35,14 @@ export default function BlogIndexPage() {
       ) : null}
 
       {entries.length === 0 ? (
-        <p className="text-[#3f3c37]">No posts yet.</p>
+        <p className="blog-empty">No posts yet.</p>
       ) : (
-        <div className="flex flex-col gap-6">
+        <div className="blog-card-list">
           {entries.map(({ primary, versions }) => (
             <PostCard
               key={primary.slug}
               post={primary}
               versions={versions}
-              tone="light"
             />
           ))}
         </div>

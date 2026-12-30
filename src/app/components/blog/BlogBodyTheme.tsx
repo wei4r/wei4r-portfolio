@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { readBlogTheme } from "@/lib/blogTheme";
 
 export function BlogBodyTheme() {
   useEffect(() => {
-    const previous = document.body.style.background;
-    document.body.style.background = "#f6f3ee";
+    const theme = readBlogTheme();
+    document.documentElement.setAttribute("data-blog-theme", theme);
     document.body.classList.add("blog-reading");
     return () => {
-      document.body.style.background = previous;
       document.body.classList.remove("blog-reading");
+      document.documentElement.removeAttribute("data-blog-theme");
     };
   }, []);
 

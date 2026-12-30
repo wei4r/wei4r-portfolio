@@ -15,7 +15,8 @@ import {
 } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/metadata";
 import { SITE_AUTHOR, SITE_NAME } from "@/lib/site";
-import { noto_sans_tc } from "@/app/fonts";
+import { noto_sans_tc, space_mono } from "@/app/fonts";
+import { BlogThemeToggle } from "./BlogThemeToggle";
 
 export function PostArticle({ post }: { post: Post }) {
   const versions = getPostVersions(post.slug);
@@ -61,32 +62,28 @@ export function PostArticle({ post }: { post: Post }) {
     >
       <HtmlLang lang={isZh ? "zh-Hant" : "en"} />
       <JsonLd data={jsonLd} />
-      <p className="mb-2 text-sm">
-        <Link
-          href="/blog"
-          className="blog-hit text-[#8a5a00] hover:underline"
-        >
-          {isZh ? "← 返回部落格" : "← Blog"}
-        </Link>
-      </p>
-      <header className="mb-8 border-b border-[#e4ddd2] pb-8">
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4a463f]">
+      <div className="blog-post-toolbar">
+        <p className="blog-back">
+          <Link href="/blog" className={space_mono.className}>
+            {isZh ? "← 返回部落格" : "← Blog"}
+          </Link>
+        </p>
+        <BlogThemeToggle />
+      </div>
+      <header className="blog-post-header">
+        <h1 className={isZh ? undefined : space_mono.className}>{post.title}</h1>
+        <div className={`blog-post-meta ${space_mono.className}`}>
           <time dateTime={post.date}>{formatPostDate(post.date, post.locale)}</time>
           <span>{formatReadingTime(post.metadata.readingTime, post.locale)}</span>
           <span>{isZh ? "繁體中文" : "English"}</span>
         </div>
-        <h1 className="mb-4 text-4xl font-bold leading-tight text-[#1f1d1a]">
-          {post.title}
-        </h1>
-        <p className="mb-4 text-lg leading-relaxed text-[#3f3c37]">
-          {post.description}
-        </p>
+        <p className="blog-post-dek">{post.description}</p>
         {otherVersion ? (
-          <p className="mb-4">
+          <p className="blog-post-switch">
             <Link
               href={getPostHref(otherVersion)}
               hrefLang={otherVersion.locale === "zh-TW" ? "zh-Hant" : "en"}
-              className="blog-hit rounded-full border border-[#8a5a00] px-4 text-sm text-[#8a5a00] hover:bg-[#8a5a00] hover:text-white"
+              className={space_mono.className}
             >
               {otherVersion.locale === "zh-TW"
                 ? "閱讀繁體中文版"
@@ -94,13 +91,10 @@ export function PostArticle({ post }: { post: Post }) {
             </Link>
           </p>
         ) : null}
-        <ul className="flex flex-wrap gap-2">
+        <ul className="post-card-tags">
           {post.tags.map((tag) => (
             <li key={tag}>
-              <Link
-                href={`/blog/tags/${tagSlug(tag)}`}
-                className="blog-hit rounded-full border border-[#d9d2c5] px-3 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
-              >
+              <Link href={`/blog/tags/${tagSlug(tag)}`} className={space_mono.className}>
                 {tag}
               </Link>
             </li>
@@ -111,25 +105,21 @@ export function PostArticle({ post }: { post: Post }) {
       {post.cover ? (
         // Cover paths come from frontmatter and may be any public image.
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={post.cover}
-          alt={post.title}
-          className="mb-8 w-full rounded-xl border border-[#e4ddd2]"
-        />
+        <img src={post.cover} alt={post.title} className="blog-cover" />
       ) : null}
 
-      <div className="blog-prose prose max-w-none prose-headings:text-[#1f1d1a] prose-p:text-[#2c2a26] prose-a:text-[#8a5a00] prose-strong:text-[#1f1d1a] prose-li:text-[#2c2a26] prose-code:text-[#1f1d1a]">
+      <div className="blog-prose prose max-w-none">
         <MdxContent code={post.body} />
       </div>
 
       {related.length > 0 ? (
-        <section className="mt-16 border-t border-[#e4ddd2] pt-8">
-          <h2 className="mb-6 text-2xl font-semibold text-[#1f1d1a]">
+        <section className="blog-related">
+          <h2 className={space_mono.className}>
             {isZh ? "相關文章" : "Related posts"}
           </h2>
-          <div className="flex flex-col gap-4">
+          <div className="blog-card-list">
             {related.map((item) => (
-              <PostCard key={item.permalink} post={item} tone="light" />
+              <PostCard key={item.permalink} post={item} />
             ))}
           </div>
         </section>

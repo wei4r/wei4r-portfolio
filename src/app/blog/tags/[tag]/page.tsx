@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/app/components/blog/PostCard";
 import { getAllTags, getTagEntries } from "@/lib/posts";
+import { space_mono } from "@/app/fonts";
+import { BlogThemeToggle } from "@/app/components/blog/BlogThemeToggle";
 
 export const dynamicParams = false;
 
@@ -32,28 +34,23 @@ export default function BlogTagPage({ params }: { params: { tag: string } }) {
 
   return (
     <div>
-      <p className="mb-2 text-sm">
-        <Link
-          href="/blog"
-          className="blog-hit text-[#8a5a00] hover:underline"
-        >
+      <p className="blog-back">
+        <Link href="/blog" className={space_mono.className}>
           ← Blog
         </Link>
       </p>
-      <h1 className="mb-3 text-4xl font-bold leading-tight text-[#1f1d1a]">
-        Posts tagged {tag.label}
-      </h1>
-      <p className="mb-8 text-[#3f3c37]">
-        {entries.length} {entries.length === 1 ? "post" : "posts"}
-      </p>
-      <div className="flex flex-col gap-6">
+      <header className="blog-index-header">
+        <h1 className={space_mono.className}>{tag.label}</h1>
+        <div className="blog-index-actions">
+          <p className={space_mono.className}>
+            {entries.length} {entries.length === 1 ? "post" : "posts"}
+          </p>
+          <BlogThemeToggle />
+        </div>
+      </header>
+      <div className="blog-card-list">
         {entries.map(({ primary, versions }) => (
-          <PostCard
-            key={primary.slug}
-            post={primary}
-            versions={versions}
-            tone="light"
-          />
+          <PostCard key={primary.slug} post={primary} versions={versions} />
         ))}
       </div>
     </div>

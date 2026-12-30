@@ -37,7 +37,7 @@ function MdxImage({ alt = "", ...props }: ImgHTMLAttributes<HTMLImageElement>) {
   return (
     // Markdown images can be any public path or remote URL.
     // eslint-disable-next-line @next/next/no-img-element
-    <img alt={alt} {...props} className="rounded-lg border border-[#e4ddd2]" />
+    <img alt={alt} {...props} className="blog-inline-image" />
   );
 }
 
