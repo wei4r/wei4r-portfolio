@@ -30,6 +30,7 @@ const posts = defineCollection({
       draft: s.boolean().default(false),
       metadata: s.metadata(),
       excerpt: s.excerpt(),
+      toc: s.toc({ minDepth: 2, maxDepth: 3 }),
       body: s.mdx(),
       path: s.path(),
     })

@@ -6,6 +6,29 @@ export const posts = postsJson as Post[];
 export type { Post };
 export type Locale = "en" | "zh-TW";
 
+export type TocItem = {
+  title: string;
+  url: string;
+  depth: 2 | 3;
+};
+
+export function flattenToc(
+  entries: Post["toc"] | undefined,
+  depth: 2 | 3 = 2
+): TocItem[] {
+  if (!entries) {
+    return [];
+  }
+  const items: TocItem[] = [];
+  for (const entry of entries) {
+    items.push({ title: entry.title, url: entry.url, depth });
+    if (entry.items?.length) {
+      items.push(...flattenToc(entry.items, 3));
+    }
+  }
+  return items;
+}
+
 export const LOCALES: Locale[] = ["en", "zh-TW"];
 
 export function tagSlug(tag: string): string {
