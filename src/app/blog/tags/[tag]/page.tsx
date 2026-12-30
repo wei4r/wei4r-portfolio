@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { PostCard } from "@/app/components/blog/PostCard";
 import { getAllTags, getTagEntries } from "@/lib/posts";
 import { space_mono } from "@/app/fonts";
-import { BlogThemeToggle } from "@/app/components/blog/BlogThemeToggle";
 
 export const dynamicParams = false;
 
@@ -45,7 +44,6 @@ export default function BlogTagPage({ params }: { params: { tag: string } }) {
           <p className={space_mono.className}>
             {entries.length} {entries.length === 1 ? "post" : "posts"}
           </p>
-          <BlogThemeToggle />
         </div>
       </header>
       <div className="blog-card-list">

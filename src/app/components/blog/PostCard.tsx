@@ -29,21 +29,20 @@ export function PostCard({
         </Link>
       </h2>
       <p>{post.description}</p>
-      <div className={`post-card-meta ${space_mono.className}`}>
+      <div className="post-card-meta">
         <time dateTime={post.date}>{formatPostDate(post.date, post.locale)}</time>
         <span>{formatReadingTime(post.metadata.readingTime, post.locale)}</span>
         {languageVersions.length > 1 ? (
-          <span className="post-card-langs">
-            {languageVersions.map((version) => (
-              <Link
-                key={version.locale}
-                href={getPostHref(version)}
-                hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
-              >
-                {version.locale === "zh-TW" ? "繁體中文" : "English"}
-              </Link>
-            ))}
-          </span>
+          languageVersions.map((version) => (
+            <Link
+              key={version.locale}
+              href={getPostHref(version)}
+              hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
+              className="post-card-lang"
+            >
+              {version.locale === "zh-TW" ? "繁體中文" : "English"}
+            </Link>
+          ))
         ) : (
           <span>{isZh ? "繁體中文" : "English"}</span>
         )}

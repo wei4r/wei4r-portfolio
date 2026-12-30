@@ -16,7 +16,6 @@ import {
 import { absoluteUrl } from "@/lib/metadata";
 import { SITE_AUTHOR, SITE_NAME } from "@/lib/site";
 import { noto_sans_tc, space_mono } from "@/app/fonts";
-import { BlogThemeToggle } from "./BlogThemeToggle";
 
 export function PostArticle({ post }: { post: Post }) {
   const versions = getPostVersions(post.slug);
@@ -68,11 +67,10 @@ export function PostArticle({ post }: { post: Post }) {
             {isZh ? "← 返回部落格" : "← Blog"}
           </Link>
         </p>
-        <BlogThemeToggle />
       </div>
       <header className="blog-post-header">
         <h1 className={isZh ? undefined : space_mono.className}>{post.title}</h1>
-        <div className={`blog-post-meta ${space_mono.className}`}>
+        <div className="blog-post-meta">
           <time dateTime={post.date}>{formatPostDate(post.date, post.locale)}</time>
           <span>{formatReadingTime(post.metadata.readingTime, post.locale)}</span>
           <span>{isZh ? "繁體中文" : "English"}</span>

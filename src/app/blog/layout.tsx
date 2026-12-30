@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { BlogBodyTheme } from "../components/blog/BlogBodyTheme";
-import { blogThemeBootScript } from "@/lib/blogTheme";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -19,7 +18,6 @@ export const metadata: Metadata = {
 export default function BlogLayout({ children }: { children: ReactNode }) {
   return (
     <main className="blog-reading flex min-h-screen w-full max-w-full flex-col">
-      <script dangerouslySetInnerHTML={{ __html: blogThemeBootScript }} />
       <BlogBodyTheme />
       <a href="#blog-content" className="blog-skip">
         Skip to content

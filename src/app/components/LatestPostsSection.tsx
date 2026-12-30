@@ -26,7 +26,7 @@ export default function LatestPostsSection({
         {entries.map(({ primary, versions }) => {
           const isZh = primary.locale === "zh-TW";
           return (
-            <li key={primary.slug} className="w-full md:w-[min(100%,22rem)]">
+            <li key={primary.slug} className="w-full md:w-[min(100%,28rem)]">
               <article
                 lang={isZh ? "zh-Hant" : "en"}
                 className={`post-card post-card-home ${
@@ -39,7 +39,7 @@ export default function LatestPostsSection({
                   </Link>
                 </h3>
                 <p>{primary.description}</p>
-                <div className={`post-card-meta ${space_mono.className}`}>
+                <div className="post-card-meta">
                   <time dateTime={primary.date}>
                     {formatPostDate(primary.date, primary.locale)}
                   </time>
@@ -49,19 +49,18 @@ export default function LatestPostsSection({
                       primary.locale
                     )}
                   </span>
-                  {versions.length > 1 ? (
-                    <span className="post-card-langs">
-                      {versions.map((version) => (
+                  {versions.length > 1
+                    ? versions.map((version) => (
                         <Link
                           key={version.locale}
                           href={getPostHref(version)}
                           hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
+                          className="post-card-lang"
                         >
                           {version.locale === "zh-TW" ? "繁體中文" : "English"}
                         </Link>
-                      ))}
-                    </span>
-                  ) : null}
+                      ))
+                    : null}
                 </div>
                 <ul className="post-card-tags">
                   {primary.tags.map((tag) => (

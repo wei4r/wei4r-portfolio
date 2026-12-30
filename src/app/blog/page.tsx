@@ -2,7 +2,6 @@ import Link from "next/link";
 import { PostCard } from "../components/blog/PostCard";
 import { getAllTags, getIndexEntries } from "@/lib/posts";
 import { space_mono } from "../fonts";
-import { BlogThemeToggle } from "../components/blog/BlogThemeToggle";
 
 export default function BlogIndexPage() {
   const entries = getIndexEntries();
@@ -16,7 +15,6 @@ export default function BlogIndexPage() {
           <a href="/blog/rss.xml" className={space_mono.className}>
             RSS
           </a>
-          <BlogThemeToggle />
         </div>
       </header>
 

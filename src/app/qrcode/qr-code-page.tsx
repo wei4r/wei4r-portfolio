@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Navbar from '../components/Navbar';
 
 const QRCodePage = () => {
   const [mounted, setMounted] = useState(false);
@@ -55,11 +56,16 @@ const QRCodePage = () => {
   };
 
   if (!mounted) {
-    return <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900" />;
+    return (
+      <div className="qr-page min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+        <Navbar />
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 relative overflow-hidden">
+    <div className="qr-page min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 relative overflow-hidden">
+      <Navbar />
       {/* Animated background elements */}
       <div className="absolute inset-0">
         {[...Array(20)].map((_, i) => (
@@ -85,7 +91,7 @@ const QRCodePage = () => {
 
       {/* Main content */}
       <motion.div
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-8"
+        className="relative z-0 min-h-screen flex flex-col items-center justify-center px-6 pb-8 pt-24"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
