@@ -35,17 +35,61 @@ html {
   font-weight: bold;
 }
 
-.prose pre {
-  overflow-x: auto;
+body.blog-reading {
+  background: #f6f3ee;
+  color: #2c2a26;
 }
 
-.prose :where(code):not(:where(pre code)) {
-  background: #181818;
+.blog-reading .footer {
+  background: #121212;
+  border-top-color: #33353F;
+}
+
+.blog-reading .footer p {
+  color: #ADB7BE;
+}
+
+.blog-post,
+.blog-post-zh {
+  max-width: 70ch;
+}
+
+.blog-prose.prose {
+  max-width: 70ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #2c2a26;
+}
+
+.blog-prose.prose :where(p, li) {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.blog-post-zh .blog-prose.prose,
+.blog-post-zh .blog-prose.prose :where(p, li) {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.85;
+}
+
+.prose pre,
+.blog-prose pre {
+  overflow-x: auto;
+  background: #1f2328;
+  color: #e6edf3;
+  border: 1px solid #d9d2c5;
+}
+
+.prose :where(code):not(:where(pre code)),
+.blog-prose :where(code):not(:where(pre code)) {
+  background: #efeae2;
+  color: #1f1d1a;
   border-radius: 0.25rem;
   padding: 0.1rem 0.35rem;
 }
 
-.prose img {
+.prose img,
+.blog-prose img {
   margin-left: auto;
   margin-right: auto;
 }

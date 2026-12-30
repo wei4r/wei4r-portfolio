@@ -33,17 +33,17 @@ export default function BlogTagPage({ params }: { params: { tag: string } }) {
   return (
     <div>
       <p className="mb-4 text-sm">
-        <Link href="/blog" className="text-yellow-500 hover:text-yellow-400">
+        <Link href="/blog" className="text-[#8a5a00] hover:underline">
           ← Blog
         </Link>
       </p>
-      <h1 className="mb-3 text-4xl font-bold text-white">#{tag.label}</h1>
-      <p className="mb-8 text-[#ADB7BE]">
+      <h1 className="mb-3 text-4xl font-bold text-[#1f1d1a]">#{tag.label}</h1>
+      <p className="mb-8 text-[#3f3c37]">
         {posts.length} {posts.length === 1 ? "post" : "posts"}
       </p>
       <div className="flex flex-col gap-6">
         {posts.map((post) => (
-          <PostCard key={post.permalink} post={post} />
+          <PostCard key={post.permalink} post={post} tone="light" />
         ))}
       </div>
     </div>

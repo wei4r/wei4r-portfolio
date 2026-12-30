@@ -9,18 +9,18 @@ export default function BlogIndexPage() {
   return (
     <div>
       <div className="mb-10">
-        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-yellow-500">
+        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#8a5a00]">
           Blog
         </p>
-        <h1 className="mb-3 text-4xl font-bold text-white">Posts</h1>
-        <p className="text-[#ADB7BE]">
+        <h1 className="mb-3 text-4xl font-bold text-[#1f1d1a]">Posts</h1>
+        <p className="text-[#3f3c37]">
           Newest first. Each post can be published in English, Traditional
           Chinese, or both.
         </p>
         <p className="mt-3 text-sm">
           <a
             href="/blog/rss.xml"
-            className="text-yellow-500 hover:text-yellow-400"
+            className="text-[#8a5a00] underline-offset-2 hover:underline"
           >
             RSS feed
           </a>
@@ -33,7 +33,7 @@ export default function BlogIndexPage() {
             <li key={tag.slug}>
               <Link
                 href={`/blog/tags/${tag.slug}`}
-                className="rounded-full border border-[#33353F] px-3 py-1 text-sm text-[#ADB7BE] hover:border-yellow-500 hover:text-white"
+                className="rounded-full border border-[#d9d2c5] px-3 py-1 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
               >
                 {tag.label}
               </Link>
@@ -43,11 +43,16 @@ export default function BlogIndexPage() {
       ) : null}
 
       {entries.length === 0 ? (
-        <p className="text-[#ADB7BE]">No posts yet.</p>
+        <p className="text-[#3f3c37]">No posts yet.</p>
       ) : (
         <div className="flex flex-col gap-6">
           {entries.map(({ primary, versions }) => (
-            <PostCard key={primary.slug} post={primary} versions={versions} />
+            <PostCard
+              key={primary.slug}
+              post={primary}
+              versions={versions}
+              tone="light"
+            />
           ))}
         </div>
       )}

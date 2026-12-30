@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { BlogBodyTheme } from "../components/blog/BlogBodyTheme";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-screen w-full max-w-full flex-col bg-[#050912]">
+    <main className="blog-reading flex min-h-screen w-full max-w-full flex-col bg-[#f6f3ee] text-[#2c2a26]">
+      <BlogBodyTheme />
       <Navbar />
-      <div className="container mx-auto w-full max-w-3xl flex-1 px-6 pb-16 pt-24 sm:px-8">
+      <div className="mx-auto w-full max-w-3xl flex-1 px-6 pb-16 pt-24 sm:px-8">
         {children}
       </div>
       <Footer />

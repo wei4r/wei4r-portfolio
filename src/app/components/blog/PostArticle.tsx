@@ -14,6 +14,7 @@ import {
 } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/metadata";
 import { SITE_AUTHOR, SITE_NAME } from "@/lib/site";
+import { noto_sans_tc } from "@/app/fonts";
 
 export function PostArticle({ post }: { post: Post }) {
   const versions = getPostVersions(post.slug);
@@ -26,6 +27,7 @@ export function PostArticle({ post }: { post: Post }) {
         ? `/blog/${post.slug}/zh-TW/og`
         : `/blog/${post.slug}/og`)
   );
+  const isZh = post.locale === "zh-TW";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -52,29 +54,36 @@ export function PostArticle({ post }: { post: Post }) {
   };
 
   return (
-    <article lang={post.locale === "zh-TW" ? "zh-Hant" : "en"}>
-      <HtmlLang lang={post.locale === "zh-TW" ? "zh-Hant" : "en"} />
+    <article
+      lang={isZh ? "zh-Hant" : "en"}
+      className={isZh ? `blog-post-zh ${noto_sans_tc.className}` : "blog-post"}
+    >
+      <HtmlLang lang={isZh ? "zh-Hant" : "en"} />
       <JsonLd data={jsonLd} />
       <p className="mb-4 text-sm">
-        <Link href="/blog" className="text-yellow-500 hover:text-yellow-400">
+        <Link href="/blog" className="text-[#8a5a00] hover:underline">
           ← Blog
         </Link>
       </p>
-      <header className="mb-8 border-b border-[#33353F] pb-8">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#ADB7BE]">
+      <header className="mb-8 border-b border-[#e4ddd2] pb-8">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#4a463f]">
           <time dateTime={post.date}>{formatPostDate(post.date, post.locale)}</time>
           <span aria-hidden="true">·</span>
           <span>{post.metadata.readingTime} min read</span>
           <span aria-hidden="true">·</span>
-          <span>{post.locale === "zh-TW" ? "繁體中文" : "English"}</span>
+          <span>{isZh ? "繁體中文" : "English"}</span>
         </div>
-        <h1 className="mb-4 text-4xl font-bold text-white">{post.title}</h1>
-        <p className="mb-4 text-lg text-[#ADB7BE]">{post.description}</p>
+        <h1 className="mb-4 text-4xl font-bold leading-tight text-[#1f1d1a]">
+          {post.title}
+        </h1>
+        <p className="mb-4 text-lg leading-relaxed text-[#3f3c37]">
+          {post.description}
+        </p>
         {otherVersion ? (
           <p className="mb-4">
             <Link
               href={getPostHref(otherVersion)}
-              className="inline-flex rounded-full border border-yellow-500 px-4 py-2 text-sm text-yellow-500 hover:bg-yellow-500 hover:text-black"
+              className="inline-flex rounded-full border border-[#8a5a00] px-4 py-2 text-sm text-[#8a5a00] hover:bg-[#8a5a00] hover:text-white"
             >
               {otherVersion.locale === "zh-TW"
                 ? "閱讀繁體中文版"
@@ -87,7 +96,7 @@ export function PostArticle({ post }: { post: Post }) {
             <li key={tag}>
               <Link
                 href={`/blog/tags/${tagSlug(tag)}`}
-                className="rounded-full border border-[#33353F] px-3 py-1 text-sm text-[#ADB7BE] hover:border-yellow-500 hover:text-white"
+                className="rounded-full border border-[#d9d2c5] px-3 py-1 text-sm text-[#3f3c37] hover:border-[#8a5a00] hover:text-[#1f1d1a]"
               >
                 {tag}
               </Link>
@@ -102,20 +111,22 @@ export function PostArticle({ post }: { post: Post }) {
         <img
           src={post.cover}
           alt=""
-          className="mb-8 w-full rounded-xl border border-[#33353F]"
+          className="mb-8 w-full rounded-xl border border-[#e4ddd2]"
         />
       ) : null}
 
-      <div className="prose prose-invert max-w-none prose-headings:text-white prose-a:text-yellow-500 prose-strong:text-white prose-code:text-yellow-100 prose-pre:border prose-pre:border-[#33353F] prose-pre:bg-[#181818] prose-img:rounded-lg">
+      <div className="blog-prose prose max-w-none prose-headings:text-[#1f1d1a] prose-p:text-[#2c2a26] prose-a:text-[#8a5a00] prose-strong:text-[#1f1d1a] prose-li:text-[#2c2a26] prose-code:text-[#1f1d1a]">
         <MdxContent code={post.body} />
       </div>
 
       {related.length > 0 ? (
-        <section className="mt-16 border-t border-[#33353F] pt-8">
-          <h2 className="mb-6 text-2xl font-semibold text-white">Related posts</h2>
+        <section className="mt-16 border-t border-[#e4ddd2] pt-8">
+          <h2 className="mb-6 text-2xl font-semibold text-[#1f1d1a]">
+            Related posts
+          </h2>
           <div className="flex flex-col gap-4">
             {related.map((item) => (
-              <PostCard key={item.permalink} post={item} />
+              <PostCard key={item.permalink} post={item} tone="light" />
             ))}
           </div>
         </section>
