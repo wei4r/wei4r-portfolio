@@ -5,6 +5,7 @@ import NavLink from "./NavLink";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import MenuOverlay from "./MenuOverlay";
 import { space_mono } from "../fonts";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
   title: string;
@@ -14,11 +15,15 @@ interface NavItem {
 const navLinks: NavItem[] = [
   {
     title: "About",
-    path: "#about",
+    path: "/#about",
   },
   {
     title: "Projects",
-    path: "#projects",
+    path: "/#projects",
+  },
+  {
+    title: "Blog",
+    path: "/blog",
   },
   {
     title: "QR Code",
@@ -30,7 +35,7 @@ const Navbar = () => {
   const [navbarOpen, setNavbarOpen] = useState<boolean>(false);
 
   return (
-    <nav className={`fixed border-[#33353F] top-0 left-0 right-0 z-10 bg-[#121212] bg-opacity-100 margin:auto w-full ${space_mono.className}`}>
+    <nav className={`site-nav fixed border-[#33353F] top-0 left-0 right-0 z-30 bg-[#121212] bg-opacity-100 margin:auto w-full ${space_mono.className}`}>
       <div className="flex container lg:py-2 flex-wrap items-center justify-between px-8 py-1 w-full max-w-full">
         <Link
           href={"/"}
@@ -38,7 +43,8 @@ const Navbar = () => {
         >
           wei4r
         </Link>
-        <div className="mobile-menu block md:hidden">
+        <div className="mobile-menu flex items-center gap-1 md:hidden">
+          <ThemeToggle />
           {!navbarOpen ? (
             <button
               onClick={() => setNavbarOpen(true)}
@@ -56,13 +62,16 @@ const Navbar = () => {
           )}
         </div>
         <div className="menu hidden md:block md:w-auto" id="navbar">
-          <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
-            {navLinks.map((link, index) => (
-              <li key={index}>
-                <NavLink href={link.path} title={link.title} />
-              </li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-4">
+            <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
+              {navLinks.map((link, index) => (
+                <li key={index}>
+                  <NavLink href={link.path} title={link.title} />
+                </li>
+              ))}
+            </ul>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
       {navbarOpen ? <MenuOverlay links={navLinks} /> : null}

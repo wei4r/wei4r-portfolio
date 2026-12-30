@@ -5,6 +5,7 @@ module.exports = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./content/**/*.{md,mdx}",
   ],
   theme: {
     extend: {
@@ -21,5 +22,5 @@ module.exports = {
       pageBg: '#050912',
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };

@@ -4,7 +4,7 @@ import { space_mono } from "../fonts";
 
 const Footer = () => {
   return (
-    <footer className="flex justify-center footer border z-10 border-t-[#33353F] border-l-transparent border-r-transparent text-white">
+    <footer className="flex justify-center footer z-10 border-t border-[#33353F] text-white">
       <div className={`container p-8 flex flex-col items-center gap-2 sm:flex-row sm:justify-between ${space_mono.className}`}>
         <Link
           href={"/"}
