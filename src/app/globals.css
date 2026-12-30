@@ -526,6 +526,19 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
   text-underline-offset: 0.15em;
 }
 
+.blog-prose.prose :where(blockquote) {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--blog-body);
+  border-inline-start-color: var(--blog-line);
+  quotes: none;
+}
+
+.blog-prose.prose :where(blockquote p:first-of-type)::before,
+.blog-prose.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+
 .blog-post-zh .blog-prose.prose,
 .blog-post-zh .blog-prose.prose :where(p, li) {
   line-height: 1.85;
