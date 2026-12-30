@@ -933,6 +933,11 @@ html[data-theme="light"] .qr-page .from-blue-400 {
 }
 
 @media (min-width: 768px) {
+  .projects-rail {
+    max-width: calc(64rem + 5.5rem);
+    padding-inline: 2.75rem;
+  }
+
   .projects-scroller {
     gap: 1rem;
     padding-inline: 0.15rem;
@@ -985,11 +990,11 @@ html[data-theme="light"] .qr-page .from-blue-400 {
   }
 
   .projects-arrow-prev {
-    left: -1.15rem;
+    left: 0.15rem;
   }
 
   .projects-arrow-next {
-    right: -1.15rem;
+    right: 0.15rem;
   }
 }
 
@@ -1001,6 +1006,13 @@ html[data-theme="light"] .qr-page .from-blue-400 {
 
 html[data-theme="light"] .projects-scroller {
   scrollbar-color: #8a8175 transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html[data-theme="light"] .projects-scroller {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
 }
 
 html[data-theme="light"] .projects-scroller::-webkit-scrollbar-thumb {
