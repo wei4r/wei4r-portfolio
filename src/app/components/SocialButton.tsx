@@ -9,15 +9,12 @@ interface SocialButtonProps {
 }
 
 const SocialButton = ({ href, name, color, icon }: SocialButtonProps) => {
-  const colorClasses = {
-    'pink-600': 'border-pink-600/70 hover:border-pink-600 hover:bg-pink-600',
-    'blue-600': 'border-blue-600/70 hover:border-blue-600 hover:bg-blue-600',
-  };
+  const tone = color === 'pink-600' ? 'hero-social-pink' : 'hero-social-blue';
 
   return (
     <Link
       href={href}
-      className={`group mt-2 inline-flex items-center justify-center h-12 w-12 hover:w-28 rounded-full border text-gray-300 hover:text-white transition-all duration-300 overflow-hidden ${colorClasses[color] || colorClasses['blue-600']}`}
+      className={`hero-social ${tone} group mt-2 inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full`}
       aria-label={`${name} Profile`}
     >
       <div className="flex items-center justify-center w-full transition-all duration-300">

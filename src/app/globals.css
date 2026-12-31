@@ -298,10 +298,21 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
 }
 
 .blog-index-header a,
-.blog-index-header p,
-.blog-back a {
+.blog-index-header p {
   color: var(--blog-accent);
   font-size: 0.85rem;
+}
+
+.blog-back a {
+  color: var(--blog-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.blog-back a:hover,
+.blog-back a:focus-visible {
+  color: var(--blog-accent);
 }
 
 .blog-back {
@@ -558,12 +569,15 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
 }
 
 .blog-post-switch a {
-  color: var(--blog-accent);
+  color: var(--blog-muted);
+  font-family: inherit;
   font-size: 0.85rem;
+  font-weight: 400;
 }
 
-.blog-post-switch a:hover {
-  color: var(--blog-accent-strong);
+.blog-post-switch a:hover,
+.blog-post-switch a:focus-visible {
+  color: var(--blog-accent);
 }
 
 .blog-cover,
@@ -718,6 +732,11 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
   outline-color: #eab308;
 }
 
+html[data-theme="light"] #latest-posts a:focus-visible,
+html[data-theme="light"] .latest-posts-all:focus-visible {
+  outline-color: #8a5a00;
+}
+
 .blog-post h1,
 .blog-post-zh h1,
 .blog-reading h1,
@@ -764,10 +783,13 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
 
 .blog-original a {
   color: var(--blog-muted);
+  font-family: inherit;
   font-size: 0.85rem;
+  font-weight: 400;
 }
 
-.blog-original a:hover {
+.blog-original a:hover,
+.blog-original a:focus-visible {
   color: var(--blog-accent);
 }
 
@@ -918,7 +940,7 @@ html[data-theme="light"] .highlight {
 }
 
 html[data-theme="light"] .bg-pageBg {
-  background: #f3efe6;
+  background-color: #f3efe6;
   color: #1c1915;
 }
 
@@ -930,6 +952,106 @@ html[data-theme="light"] .sm\:border-\[\#33353F\] {
 
 html[data-theme="light"] .border-slate-600 {
   border-color: #8a8175;
+}
+
+.hero-resume {
+  padding: 2px;
+  color: #ffffff;
+  background-image: linear-gradient(to bottom right, #3b82f6, #eab308);
+}
+
+.hero-resume-label {
+  background-color: #050912;
+  color: #ffffff;
+  transition: background-color var(--duration-press) ease, color var(--duration-press) ease, background-image var(--duration-press) ease;
+}
+
+.hero-contact,
+.hero-social {
+  border: 1px solid rgb(37 99 235 / 0.7);
+  background-color: transparent;
+  color: #d1d5db;
+  transition: color var(--duration-press) ease, background-color var(--duration-press) ease, border-color var(--duration-press) ease, width var(--duration-press) var(--ease-out);
+}
+
+.hero-social-pink {
+  border-color: rgb(219 39 119 / 0.7);
+}
+
+.hero-social span {
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-resume:hover .hero-resume-label {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom right, #3b82f6, #eab308);
+    color: #1c1915;
+  }
+
+  .hero-contact:hover,
+  .hero-social-blue:hover {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  .hero-social-pink:hover {
+    border-color: #db2777;
+    background-color: #db2777;
+    color: #ffffff;
+  }
+
+  .hero-social:hover {
+    width: 7rem;
+  }
+}
+
+.hero-contact.is-copied {
+  border-color: #2563eb;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.hero-resume:focus-visible,
+.hero-contact:focus-visible,
+.hero-social:focus-visible,
+nav.site-nav a:focus-visible {
+  outline: 2px solid #eab308;
+  outline-offset: 3px;
+}
+
+html[data-theme="light"] .hero-resume-label {
+  background-color: #f3efe6;
+  color: #1c1915;
+}
+
+html[data-theme="light"] .hero-contact,
+html[data-theme="light"] .hero-social {
+  color: #5c564c;
+}
+
+html[data-theme="light"] .hero-contact.is-copied {
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .hero-resume:hover .hero-resume-label {
+    color: #1c1915;
+  }
+
+  html[data-theme="light"] .hero-contact:hover,
+  html[data-theme="light"] .hero-social-blue:hover,
+  html[data-theme="light"] .hero-social-pink:hover {
+    color: #ffffff;
+  }
+}
+
+html[data-theme="light"] .hero-resume:focus-visible,
+html[data-theme="light"] .hero-contact:focus-visible,
+html[data-theme="light"] .hero-social:focus-visible,
+html[data-theme="light"] nav.site-nav a:focus-visible {
+  outline-color: #8a5a00;
 }
 
 .footer {

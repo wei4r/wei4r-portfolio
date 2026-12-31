@@ -64,7 +64,7 @@ export function PostArticle({ post }: { post: Post }) {
         <JsonLd data={jsonLd} />
         <div className="blog-post-toolbar">
           <p className="blog-back">
-            <Link href="/blog" className={space_mono.className}>
+            <Link href="/blog">
               {isZh ? "← 返回部落格" : "← Blog"}
             </Link>
           </p>
@@ -81,7 +81,6 @@ export function PostArticle({ post }: { post: Post }) {
             <p className="blog-original">
               <a
                 href={post.originalUrl}
-                className={space_mono.className}
                 rel="noopener noreferrer"
               >
                 {isZh ? "原文發表於 Dcard" : "Originally published on Dcard"}
@@ -93,7 +92,6 @@ export function PostArticle({ post }: { post: Post }) {
               <Link
                 href={getPostHref(otherVersion)}
                 hrefLang={otherVersion.locale === "zh-TW" ? "zh-TW" : "en"}
-                className={space_mono.className}
               >
                 {otherVersion.locale === "zh-TW"
                   ? "閱讀繁體中文版"
