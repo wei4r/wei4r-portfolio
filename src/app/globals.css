@@ -700,6 +700,117 @@ html[data-theme="dark"] .blog-reading .site-theme-toggle {
   text-underline-offset: 0.15em;
 }
 
+.blog-prose.prose :where(mark) {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(
+    transparent 40%,
+    rgba(234, 179, 8, 0.35) 40%
+  );
+  padding: 0.02em 0.08em;
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html[data-theme="dark"] .blog-prose.prose :where(mark) {
+  background-image: linear-gradient(
+    transparent 40%,
+    rgba(234, 179, 8, 0.28) 40%
+  );
+}
+
+.blog-callout {
+  --callout-bar: #8a5a00;
+  --callout-bg: rgba(234, 179, 8, 0.1);
+  --callout-icon: #8a5a00;
+  display: block;
+  margin: 1.35rem 0;
+  padding: 0.9rem 1rem 0.95rem 1.05rem;
+  border: 0;
+  border-left: 3px solid var(--callout-bar);
+  border-radius: 0.7rem;
+  background: var(--callout-bg);
+  color: var(--blog-body);
+}
+
+.blog-callout-note {
+  --callout-bar: #1d4ed8;
+  --callout-bg: rgba(37, 99, 235, 0.08);
+  --callout-icon: #1d4ed8;
+}
+
+.blog-callout-warning {
+  --callout-bar: #b45309;
+  --callout-bg: rgba(180, 83, 9, 0.1);
+  --callout-icon: #9a3412;
+}
+
+html[data-theme="dark"] .blog-callout {
+  --callout-bar: #eab308;
+  --callout-bg: rgba(234, 179, 8, 0.1);
+  --callout-icon: #eab308;
+}
+
+html[data-theme="dark"] .blog-callout-note {
+  --callout-bar: #93c5fd;
+  --callout-bg: rgba(96, 165, 250, 0.12);
+  --callout-icon: #93c5fd;
+}
+
+html[data-theme="dark"] .blog-callout-warning {
+  --callout-bar: #fb923c;
+  --callout-bg: rgba(251, 146, 60, 0.12);
+  --callout-icon: #fdba74;
+}
+
+.blog-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.35rem;
+  color: var(--callout-icon);
+}
+
+.blog-callout-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.blog-callout-title {
+  margin: 0;
+  color: var(--blog-ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.blog-callout-body {
+  color: var(--blog-body);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.blog-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.blog-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.blog-callout-body :where(p) {
+  margin: 0.45rem 0;
+  color: var(--blog-body);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.blog-callout-body :where(a) {
+  color: var(--blog-accent);
+}
+
 .blog-prose.prose :where(blockquote) {
   font-style: normal;
   font-weight: inherit;
