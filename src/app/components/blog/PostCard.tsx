@@ -3,7 +3,7 @@ import {
   formatPostDate,
   formatReadingTime,
   getPostHref,
-  tagSlug,
+  tagHref,
   type Post,
 } from "@/lib/posts";
 import { noto_sans_tc, space_mono } from "@/app/fonts";
@@ -20,7 +20,7 @@ export function PostCard({
 
   return (
     <article
-      lang={isZh ? "zh-Hant" : "en"}
+      lang={isZh ? "zh-TW" : "en"}
       className={`post-card ${isZh ? noto_sans_tc.className : ""}`}
     >
       <h2 className={isZh ? undefined : space_mono.className}>
@@ -37,7 +37,7 @@ export function PostCard({
             <Link
               key={version.locale}
               href={getPostHref(version)}
-              hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
+              hrefLang={version.locale === "zh-TW" ? "zh-TW" : "en"}
               className="post-card-lang"
             >
               {version.locale === "zh-TW" ? "繁體中文" : "English"}
@@ -50,7 +50,7 @@ export function PostCard({
       <ul className="post-card-tags">
         {post.tags.map((tag) => (
           <li key={tag}>
-            <Link href={`/blog/tags/${tagSlug(tag)}`} className={space_mono.className}>
+            <Link href={tagHref(tag)} className={space_mono.className}>
               {tag}
             </Link>
           </li>

@@ -3,7 +3,7 @@ import {
   formatPostDate,
   formatReadingTime,
   getPostHref,
-  tagSlug,
+  tagHref,
   type Post,
 } from "@/lib/posts";
 import { noto_sans_tc, space_mono } from "@/app/fonts";
@@ -28,7 +28,7 @@ export default function LatestPostsSection({
           return (
             <li key={primary.slug} className="w-full md:w-[min(100%,28rem)]">
               <article
-                lang={isZh ? "zh-Hant" : "en"}
+                lang={isZh ? "zh-TW" : "en"}
                 className={`post-card post-card-home ${
                   isZh ? noto_sans_tc.className : ""
                 }`}
@@ -54,19 +54,21 @@ export default function LatestPostsSection({
                         <Link
                           key={version.locale}
                           href={getPostHref(version)}
-                          hrefLang={version.locale === "zh-TW" ? "zh-Hant" : "en"}
+                          hrefLang={version.locale === "zh-TW" ? "zh-TW" : "en"}
                           className="post-card-lang"
                         >
                           {version.locale === "zh-TW" ? "繁體中文" : "English"}
                         </Link>
                       ))
-                    : null}
+                    : (
+                      <span>{isZh ? "繁體中文" : "English"}</span>
+                    )}
                 </div>
                 <ul className="post-card-tags">
                   {primary.tags.map((tag) => (
                     <li key={tag}>
                       <Link
-                        href={`/blog/tags/${tagSlug(tag)}`}
+                        href={tagHref(tag)}
                         className={space_mono.className}
                       >
                         {tag}

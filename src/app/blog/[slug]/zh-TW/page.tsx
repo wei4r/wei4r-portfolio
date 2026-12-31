@@ -1,7 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PostArticle } from "@/app/components/blog/PostArticle";
 import { buildPostMetadata } from "@/lib/metadata";
-import { getPost, getPublishedPosts } from "@/lib/posts";
+import { getPost, getPublishedPosts, hasEnglishVersion } from "@/lib/posts";
 
 export const dynamicParams = false;
 
@@ -27,6 +27,9 @@ export default function BlogPostZhTwPage({
   const post = getPost(params.slug, "zh-TW");
   if (!post) {
     notFound();
+  }
+  if (!hasEnglishVersion(params.slug)) {
+    redirect(`/blog/${params.slug}`);
   }
   return <PostArticle post={post} />;
 }

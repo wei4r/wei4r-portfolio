@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PostCard } from "../components/blog/PostCard";
-import { getAllTags, getIndexEntries } from "@/lib/posts";
+import { getAllTags, getIndexEntries, tagHref } from "@/lib/posts";
 import { space_mono } from "../fonts";
 
 export default function BlogIndexPage() {
@@ -23,7 +23,7 @@ export default function BlogIndexPage() {
           <ul>
             {tags.map((tag) => (
               <li key={tag.slug}>
-                <Link href={`/blog/tags/${tag.slug}`} className={space_mono.className}>
+                <Link href={tagHref(tag.slug)} className={space_mono.className}>
                   {tag.label}
                 </Link>
               </li>
