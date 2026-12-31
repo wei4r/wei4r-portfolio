@@ -45,21 +45,19 @@ const Navbar = () => {
         </Link>
         <div className="mobile-menu flex items-center gap-1 md:hidden">
           <ThemeToggle />
-          {!navbarOpen ? (
-            <button
-              onClick={() => setNavbarOpen(true)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-            >
-              <Bars3Icon className="h-5 w-5" />
-            </button>
-          ) : (
-            <button
-              onClick={() => setNavbarOpen(false)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-            >
-              <XMarkIcon className="h-5 w-5" />
-            </button>
-          )}
+          <button
+            type="button"
+            className="site-menu-toggle"
+            aria-label={navbarOpen ? "Close menu" : "Open menu"}
+            aria-expanded={navbarOpen}
+            onClick={() => setNavbarOpen((open) => !open)}
+          >
+            {navbarOpen ? (
+              <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Bars3Icon className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
         <div className="menu hidden md:block md:w-auto" id="navbar">
           <div className="flex items-center gap-4">
