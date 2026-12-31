@@ -79,9 +79,9 @@ const HeroSection = () => {
             <a
               href="/ShihHungWei.pdf"
               download="ShihHungWei.pdf"
-              className="mt-2 inline-flex px-[2px] py-[2px] sm:w-fit rounded-full font-bold bg-gradient-to-br from-primary-500 to-yellow-500 hover:bg-slate-900 text-white"
+              className="hero-resume mt-2 inline-flex rounded-full font-bold sm:w-fit"
             >
-              <span className="flex items-center justify-center bg-pageBg hover:bg-gradient-to-br hover:from-primary-500 hover:to-yellow-500 rounded-full px-7 py-2">
+              <span className="hero-resume-label flex items-center justify-center rounded-full px-7 py-2">
                 Resume
               </span>
             </a>

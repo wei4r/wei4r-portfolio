@@ -1,6 +1,7 @@
 import * as runtime from "react/jsx-runtime";
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
+import { Callout } from "./Callout";
 
 const useMDXComponent = (code: string) => {
   const fn = new Function(code);
@@ -44,6 +45,7 @@ function MdxImage({ alt = "", ...props }: ImgHTMLAttributes<HTMLImageElement>) {
 const sharedComponents = {
   a: MdxLink,
   img: MdxImage,
+  Callout,
 };
 
 export function MdxContent({ code }: { code: string }) {

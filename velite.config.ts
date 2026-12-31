@@ -1,6 +1,7 @@
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import { defineCollection, defineConfig, s } from "velite";
+import remarkHighlight from "./src/lib/remark-highlight";
 
 const RESERVED_SLUGS = new Set(["tags", "rss.xml"]);
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -65,6 +66,7 @@ export default defineConfig({
   },
   collections: { posts },
   mdx: {
+    remarkPlugins: [remarkHighlight],
     rehypePlugins: [
       rehypeSlug,
       [

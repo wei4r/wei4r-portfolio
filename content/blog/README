@@ -46,6 +46,28 @@ Add a second file with the same slug and a `.zh-TW` suffix:
 
 Use the same frontmatter fields. A post can exist in only one language. A Chinese-only post is served at `/blog/<slug>`, and `/blog/<slug>/zh-TW` redirects there.
 
+## Highlights
+
+Wrap a phrase in double equals to mark it:
+
+```md
+不需要用高級詞彙，重點是==能和 native speaker 流暢溝通==。能開點小玩笑活絡氣氛更好。
+```
+
+`==` can open immediately after Chinese text and close immediately before a full-width `。`. No spaces are required. Raw `<mark>text</mark>` works too. Do not use `==` inside code.
+
+## Callouts
+
+Use a `Callout` with `type` set to `tip`, `note`, or `warning`. `title` is optional. Leave a blank line after the opening tag and before the closing tag so Markdown inside the callout is parsed, including links:
+
+```md
+<Callout type="note" title="原文出處">
+
+這篇原本發在 [Dcard 科技業版](https://www.dcard.tw/f/tech_job/p/259616109)。
+
+</Callout>
+```
+
 ## Images
 
 Put images in `public/images/blog/` and reference them as `/images/blog/<file>`.
