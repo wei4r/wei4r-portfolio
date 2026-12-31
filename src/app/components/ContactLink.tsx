@@ -21,8 +21,8 @@ export default function ContactLink() {
       });
   };
 
-  const baseClasses = 'inline-flex mt-2 items-center sm:w-fit font-bold py-2 px-4 border-2 rounded-full transition-all duration-300 ease-in-out';
-  const notCopiedClasses = 'border-blue-600 text-gray-300 hover:bg-blue-600 hover:text-white';
+  const baseClasses = 'inline-flex mt-2 items-center sm:w-fit font-bold py-2 px-4 border rounded-full transition-all duration-300 ease-in-out';
+  const notCopiedClasses = 'border-blue-600/70 text-gray-300 hover:bg-blue-600 hover:text-white';
   const copiedClasses = 'bg-blue-600 border-blue-600 text-white';
 
   return (
