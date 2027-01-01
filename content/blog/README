@@ -75,3 +75,9 @@ Put images in `public/images/blog/` and reference them as `/images/blog/<file>`.
 ## After adding files
 
 Commit the new files. The site rebuilds the blog index, tag pages, RSS feed, and sitemap from this folder.
+
+## Search Console
+
+Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel to the token from Google Search Console. The site renders `<meta name="google-site-verification">` only when that variable is set. `NEXT_PUBLIC_` values are baked in at build time, so redeploy after changing it.
+
+`/sitemap.xml` lists the public pages and blog posts with `https://wei4r.com` URLs. `/robots.txt` allows crawling and points at that sitemap.
