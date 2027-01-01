@@ -12,4 +12,4 @@ Before opening or updating a pull request that changes UI, run an Impeccable-sty
 
 ## Blog writing
 
-Post syntax, including `==highlight==` and `<Callout>`, is in `content/blog/README`.
+Post syntax, including `==highlight==` and `<Callout>`, is in `content/blog/README`. The Search Console verification env var is documented there too.
