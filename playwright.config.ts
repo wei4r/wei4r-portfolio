@@ -13,6 +13,9 @@ export default defineConfig({
   use: {
     baseURL,
     ...devices["Desktop Chrome"],
+    // Headless Chromium at 1x fills Space Mono's "w" so it reads as "m".
+    // 3x matches a phone screenshot, where the wordmark and 12px footer copy stay readable.
+    deviceScaleFactor: 3,
     reducedMotion: "reduce",
     launchOptions: {
       args: [

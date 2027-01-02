@@ -6,6 +6,7 @@ import { fetchContestRating, fetchGithubRepoNum, fetchCommitsThisWeek } from '..
 import { RootState, AppDispatch } from '../../redux/store';
 import ErrorBoundary from './ErrorBoundary';
 import SkeletonLoader from './SkeletonLoader';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 const AnimatedNumbers = dynamic(
   () => {
@@ -15,6 +16,7 @@ const AnimatedNumbers = dynamic(
 );
 
 const AchievementsSection = () => {
+  const reduceMotion = usePrefersReducedMotion();
   const dispatch = useDispatch<AppDispatch>();
   const achievements = useSelector((state: RootState) => state.achievements.achievements);
   const loading = useSelector((state: RootState) => state.achievements.loading);
@@ -48,17 +50,21 @@ const AchievementsSection = () => {
                       "—"
                     ) : (
                       <ErrorBoundary>
-                        <AnimatedNumbers
-                          includeComma
-                          animateToNumber={achievement.value}
-                          locale="en-US"
-                          configs={(_, index) => {
-                            return {
-                              mass: 1,
-                              friction: 100,
-                            };
-                          }}
-                        />
+                        {reduceMotion ? (
+                          achievement.value.toLocaleString("en-US")
+                        ) : (
+                          <AnimatedNumbers
+                            includeComma
+                            animateToNumber={achievement.value}
+                            locale="en-US"
+                            configs={(_, index) => {
+                              return {
+                                mass: 1,
+                                friction: 100,
+                              };
+                            }}
+                          />
+                        )}
                       </ErrorBoundary>
                     )}
                   </div>

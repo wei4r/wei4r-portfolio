@@ -21,7 +21,7 @@ for (const theme of THEMES) {
   for (const target of PAGES) {
     test(`axe ${target.name} ${theme}`, async ({ page }) => {
       await applyTheme(page, theme);
-      await page.goto(target.path);
+      await page.goto(target.path, { waitUntil: "networkidle" });
       await expectTheme(page, theme);
       await settleMotion(page);
       const violations = await scan(page);
@@ -102,7 +102,7 @@ for (const theme of THEMES) {
   test(`hover contrast ${theme}`, async ({ page }) => {
     await applyTheme(page, theme);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" });
     await expectTheme(page, theme);
     await settleMotion(page);
 

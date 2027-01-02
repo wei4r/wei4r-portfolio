@@ -20,6 +20,7 @@ for (const theme of THEMES) {
         await page.goto(target.path, { waitUntil: "networkidle" });
         await expectTheme(page, theme);
         await settleMotion(page);
+        await page.waitForFunction(() => document.fonts.status === "loaded");
         await page.screenshot({
           path: path.join(OUT, `${target.name}-${theme}-${width}.png`),
           fullPage: true,
