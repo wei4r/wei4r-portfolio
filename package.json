@@ -9,7 +9,8 @@
     "dev": "concurrently -k \"velite --watch\" \"next dev\"",
     "build": "velite --clean && next build",
     "start": "next start",
-    "lint": "velite --clean && next lint"
+    "lint": "velite --clean && next lint",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "@heroicons/react": "^2.0.18",
@@ -37,12 +38,15 @@
   "author": "wei4r",
   "license": "ISC",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "24.0.0",
     "@types/react": "18.3.23",
     "concurrently": "^10.1.0",
     "rehype-pretty-code": "^0.14.6",
     "rehype-slug": "^6.0.0",
-    "shiki": "^4.8.3"
+    "shiki": "^4.8.3",
+    "wait-on": "^9.5.1"
   }
 }

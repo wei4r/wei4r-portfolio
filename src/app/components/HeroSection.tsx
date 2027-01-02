@@ -6,8 +6,10 @@ import { motion } from "framer-motion";
 import { space_mono } from "../fonts";
 import ContactLink from "./ContactLink";
 import SocialButton from "./SocialButton";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 const HeroSection = () => {
+  const reduceMotion = usePrefersReducedMotion();
   const [windowWidth, setWindowWidth] = useState<number>(0);
 
   useEffect(() => {
@@ -55,20 +57,24 @@ const HeroSection = () => {
               One-line titles are centered in that slot; the cursor stays inline.
             */}
             <span className="flex items-center justify-center sm:justify-start min-h-[calc(20/9*1em)] sm:min-h-[2em] min-[660px]:min-h-[1em] lg:min-h-[3em] min-[1230px]:min-h-[1.5em] xl:min-h-[3em] min-[1330px]:min-h-[1.5em]">
-              <TypeAnimation
-                sequence={[
-                  "Hank Wei",
-                  1000,
-                  "Software Engineer",
-                  1000,
-                  "wei4r",
-                  1000,
-                ]}
-                wrapper="span"
-                speed={50}
-                repeat={Infinity}
-                className={space_mono.className}
-              />
+              {reduceMotion ? (
+                <span className={space_mono.className}>Hank Wei</span>
+              ) : (
+                <TypeAnimation
+                  sequence={[
+                    "Hank Wei",
+                    1000,
+                    "Software Engineer",
+                    1000,
+                    "wei4r",
+                    1000,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                  className={space_mono.className}
+                />
+              )}
             </span>
           </h1>
           <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl px-8">
